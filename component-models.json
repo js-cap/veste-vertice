@@ -331,6 +331,16 @@
         "name": "pageSize",
         "label": "Produtos por página",
         "value": 9
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "folder",
+        "label": "Pasta de produtos",
+        "description": "Pasta do DAM com os Content Fragments de Produto (ex.: /content/dam/veste-vertice/produtos/feminino). Se preenchida, a lista mostra os produtos dessa pasta.",
+        "validation": {
+          "rootPath": "/content/dam/veste-vertice"
+        }
       }
     ]
   },

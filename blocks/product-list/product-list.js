@@ -1,10 +1,15 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
+import {
+  isLocalPreview, isAemAuthor, pageUrl, persistedQueryUrl,
+} from '../../scripts/aem-config.js';
 
 /*
  * Product List: authored product cards with client-side filters, sorting and pagination.
  * Content contract (Universal Editor models "product-list" and "product"):
- *   leading single-cell rows = block fields: title, products per page
+ *   leading single-cell rows = block fields: title, products per page, products folder
+ *   with a products folder (/content/dam/...), products are the Content Fragments
+ *   (model "Produto") in that folder, read through the persisted query below;
  *   every other row = one product, 4 cells:
  *   image | name + price | link | category + sizes + color
  */
@@ -102,15 +107,61 @@ function readProducts(rows) {
   }).filter((p) => p.name);
 }
 
+const PERSISTED_QUERY = 'produtos-por-pasta';
+
+/**
+ * Reads the "Produto" Content Fragments of a DAM folder.
+ * @param {string} folder DAM folder path, e.g. /content/dam/veste-vertice/produtos/feminino
+ * @returns {Promise<Array>} products in the same shape as authored items
+ */
+async function fetchFolderProducts(folder) {
+  let url;
+  const options = {};
+  if (isLocalPreview()) {
+    // local preview: sample data shaped like the GraphQL response
+    url = `/content/data/${folder.split('/').filter(Boolean).pop()}.json`;
+  } else {
+    url = persistedQueryUrl(PERSISTED_QUERY, { pasta: folder.replace(/\/?$/, '/') });
+    if (isAemAuthor()) options.credentials = 'include';
+  }
+  const resp = await fetch(url, options);
+  if (!resp.ok) throw new Error(`${resp.status} ${url}`);
+  const json = await resp.json();
+  const items = json?.data?.produtoList?.items || [];
+  /* eslint-disable no-underscore-dangle -- AEM GraphQL system fields */
+  return items.map((cf, index) => {
+    const foto = cf.foto || {};
+    const imgSrc = (isAemAuthor() ? foto._authorUrl : foto._publishUrl) || foto._path || '';
+    const tamanhos = Array.isArray(cf.tamanhos) ? cf.tamanhos : [cf.tamanhos].filter(Boolean);
+    return {
+      index,
+      cfPath: cf._path,
+      name: cf.nome || '',
+      price: typeof cf.preco === 'number' ? cf.preco : parsePrice(String(cf.preco ?? '')),
+      link: pageUrl(cf.link?._path || ''),
+      category: cf.categoria || '',
+      sizes: tamanhos.map((t) => String(t).toUpperCase()),
+      color: (cf.cor || '').toLowerCase(),
+      imgSrc,
+    };
+  }).filter((p) => p.name);
+  /* eslint-enable no-underscore-dangle */
+}
+
 function buildCard(product) {
   const li = el('li', { class: 'product-card' });
-  moveInstrumentation(product.row, li);
+  if (product.row) moveInstrumentation(product.row, li);
+  if (product.cfPath) li.dataset.fragment = product.cfPath;
 
   const media = el('div', { class: 'product-card-image' });
   if (product.img) {
     const pic = createOptimizedPicture(product.img.src, product.img.alt || product.name, false, [{ width: '750' }]);
     moveInstrumentation(product.img, pic.querySelector('img'));
     media.append(pic);
+  } else if (product.imgSrc) {
+    media.append(el('picture', {}, el('img', {
+      src: product.imgSrc, alt: product.name, loading: 'lazy', width: 750, height: 943,
+    })));
   } else {
     media.append(el('span', { class: 'product-card-placeholder' }, 'Foto do produto'));
   }
@@ -139,14 +190,34 @@ function filterGroup(title, id, content) {
   );
 }
 
-export default function decorate(block) {
+export default async function decorate(block) {
   const rows = [...block.children];
   const configRows = [];
   while (rows.length && rows[0].children.length <= 1) configRows.push(rows.shift());
-  const title = configRows[0]?.textContent.trim() || '';
-  const pageSize = parseInt(configRows[1]?.textContent.trim(), 10) || 9;
 
-  const products = readProducts(rows);
+  // block fields, recognised by value (empty fields may be omitted)
+  let title = '';
+  let pageSize = 9;
+  let folder = '';
+  configRows.forEach((row) => {
+    const value = row.querySelector('a[href]')?.getAttribute('href') || row.textContent.trim();
+    if (value.startsWith('/content/dam/')) folder = value.replace(/\.html$/, '');
+    else if (/^\d+$/.test(value)) pageSize = parseInt(value, 10) || 9;
+    else if (value && !title) title = value;
+  });
+
+  let products = readProducts(rows);
+  let loadError = false;
+  if (folder) {
+    try {
+      products = [...await fetchFolderProducts(folder), ...products];
+    } catch (e) {
+      loadError = true;
+      // eslint-disable-next-line no-console
+      console.error('product-list: não foi possível carregar os produtos', e);
+    }
+  }
+  products.forEach((p, i) => { p.index = i; });
   products.forEach((p) => { p.card = buildCard(p); });
 
   const uid = Math.random().toString(36).slice(2, 7);
@@ -269,7 +340,10 @@ export default function decorate(block) {
 
   /* ---------- results ---------- */
   const grid = el('ul', { class: 'product-list-grid' });
-  const empty = el('p', { class: 'product-list-empty', hidden: true }, 'Nenhum produto encontrado com os filtros selecionados.');
+  const emptyText = loadError
+    ? 'Não foi possível carregar os produtos. Tente novamente mais tarde.'
+    : 'Nenhum produto encontrado com os filtros selecionados.';
+  const empty = el('p', { class: 'product-list-empty', hidden: true }, emptyText);
   const pagination = el('nav', { class: 'product-list-pagination', 'aria-label': 'Paginação' });
   const results = el('div', { class: 'product-list-results' }, grid, empty, pagination);
   const body = el('div', { class: 'product-list-body' }, aside, results);
