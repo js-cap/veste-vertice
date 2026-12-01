@@ -134,8 +134,101 @@
         "label": "Style",
         "options": [
           {
-            "name": "Highlight",
-            "value": "highlight"
+            "name": "Fundo branco",
+            "value": "white"
+          },
+          {
+            "name": "Fundo areia",
+            "value": "sand"
+          },
+          {
+            "name": "Fundo escuro",
+            "value": "dark"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "banner",
+    "fields": [
+      {
+        "component": "richtext",
+        "name": "text",
+        "value": "",
+        "label": "Texto",
+        "description": "Um parágrafo curto (chamada) seguido do título.",
+        "valueType": "string"
+      },
+      {
+        "component": "aem-content",
+        "name": "link",
+        "label": "Link do botão"
+      },
+      {
+        "component": "text",
+        "name": "linkText",
+        "label": "Texto do botão",
+        "valueType": "string"
+      },
+      {
+        "component": "select",
+        "name": "classes",
+        "value": "",
+        "label": "Estilo",
+        "valueType": "string",
+        "options": [
+          {
+            "name": "Escuro",
+            "value": ""
+          },
+          {
+            "name": "Areia",
+            "value": "sand"
+          },
+          {
+            "name": "Terracota",
+            "value": "terracotta"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "breadcrumb",
+    "fields": [
+      {
+        "component": "richtext",
+        "name": "text",
+        "value": "",
+        "label": "Caminho",
+        "description": "Lista com os links das páginas acima desta. O último item, sem link, é a página atual.",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "cards",
+    "fields": [
+      {
+        "component": "select",
+        "name": "classes",
+        "value": "",
+        "label": "Estilo",
+        "description": "Categorias: imagem alta com título e seta. Produtos: foto, nome e preço.",
+        "valueType": "string",
+        "options": [
+          {
+            "name": "Padrão",
+            "value": ""
+          },
+          {
+            "name": "Categorias",
+            "value": "categories"
+          },
+          {
+            "name": "Produtos",
+            "value": "products"
           }
         ]
       }
@@ -150,6 +243,13 @@
         "name": "image",
         "label": "Image",
         "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "imageAlt",
+        "label": "Alt",
+        "value": ""
       },
       {
         "component": "richtext",
@@ -212,6 +312,140 @@
         "value": "",
         "label": "Text",
         "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "product-list",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "label": "Título",
+        "description": "Título da listagem, exibido como título principal da página (ex.: Feminino)."
+      },
+      {
+        "component": "number",
+        "valueType": "number",
+        "name": "pageSize",
+        "label": "Produtos por página",
+        "value": 9
+      }
+    ]
+  },
+  {
+    "id": "product",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Foto",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "imageAlt",
+        "label": "Texto alternativo da foto",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "info_name",
+        "label": "Nome do produto",
+        "required": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "info_price",
+        "label": "Preço",
+        "description": "Ex.: 289,90"
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "link",
+        "label": "Link do produto"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "filters_category",
+        "label": "Categoria",
+        "description": "Usada no filtro Categoria (ex.: Vestidos)."
+      },
+      {
+        "component": "multiselect",
+        "valueType": "string",
+        "name": "filters_sizes",
+        "label": "Tamanhos",
+        "options": [
+          {
+            "name": "PP",
+            "value": "PP"
+          },
+          {
+            "name": "P",
+            "value": "P"
+          },
+          {
+            "name": "M",
+            "value": "M"
+          },
+          {
+            "name": "G",
+            "value": "G"
+          },
+          {
+            "name": "GG",
+            "value": "GG"
+          },
+          {
+            "name": "XG",
+            "value": "XG"
+          },
+          {
+            "name": "UN",
+            "value": "UN"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "filters_color",
+        "label": "Cor",
+        "value": "",
+        "options": [
+          {
+            "name": "Nenhuma",
+            "value": ""
+          },
+          {
+            "name": "Terracota",
+            "value": "terracota"
+          },
+          {
+            "name": "Oliva",
+            "value": "oliva"
+          },
+          {
+            "name": "Preto",
+            "value": "preto"
+          },
+          {
+            "name": "Areia",
+            "value": "areia"
+          },
+          {
+            "name": "Branco",
+            "value": "branco"
+          }
+        ]
       }
     ]
   }

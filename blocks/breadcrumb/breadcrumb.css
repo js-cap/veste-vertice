@@ -1,0 +1,28 @@
+/* Figma: Lista de produtos > Breadcrumb (17:95) */
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--body-font-size-s);
+  line-height: 20px;
+}
+
+.breadcrumb li + li::before {
+  content: '/';
+  margin: 0 10px;
+  color: var(--color-muted);
+}
+
+.breadcrumb a:any-link {
+  color: var(--color-muted);
+}
+
+.breadcrumb a:any-link:hover {
+  color: var(--color-ink);
+}
+
+.breadcrumb [aria-current='page'] {
+  color: var(--color-ink);
+}

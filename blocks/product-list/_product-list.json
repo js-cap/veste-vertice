@@ -1,0 +1,179 @@
+{
+  "definitions": [
+    {
+      "title": "Product List",
+      "id": "product-list",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Product List",
+              "model": "product-list",
+              "filter": "product-list"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Product",
+      "id": "product",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Product",
+              "model": "product"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "product-list",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "title",
+          "label": "Título",
+          "description": "Título da listagem, exibido como título principal da página (ex.: Feminino)."
+        },
+        {
+          "component": "number",
+          "valueType": "number",
+          "name": "pageSize",
+          "label": "Produtos por página",
+          "value": 9
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "fields": [
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",
+          "label": "Foto",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "imageAlt",
+          "label": "Texto alternativo da foto",
+          "value": ""
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "info_name",
+          "label": "Nome do produto",
+          "required": true
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "info_price",
+          "label": "Preço",
+          "description": "Ex.: 289,90"
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "link",
+          "label": "Link do produto"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "filters_category",
+          "label": "Categoria",
+          "description": "Usada no filtro Categoria (ex.: Vestidos)."
+        },
+        {
+          "component": "multiselect",
+          "valueType": "string",
+          "name": "filters_sizes",
+          "label": "Tamanhos",
+          "options": [
+            {
+              "name": "PP",
+              "value": "PP"
+            },
+            {
+              "name": "P",
+              "value": "P"
+            },
+            {
+              "name": "M",
+              "value": "M"
+            },
+            {
+              "name": "G",
+              "value": "G"
+            },
+            {
+              "name": "GG",
+              "value": "GG"
+            },
+            {
+              "name": "XG",
+              "value": "XG"
+            },
+            {
+              "name": "UN",
+              "value": "UN"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "filters_color",
+          "label": "Cor",
+          "value": "",
+          "options": [
+            {
+              "name": "Nenhuma",
+              "value": ""
+            },
+            {
+              "name": "Terracota",
+              "value": "terracota"
+            },
+            {
+              "name": "Oliva",
+              "value": "oliva"
+            },
+            {
+              "name": "Preto",
+              "value": "preto"
+            },
+            {
+              "name": "Areia",
+              "value": "areia"
+            },
+            {
+              "name": "Branco",
+              "value": "branco"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "product-list",
+      "components": [
+        "product"
+      ]
+    }
+  ]
+}
