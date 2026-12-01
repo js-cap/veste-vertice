@@ -1,4 +1,4 @@
-import { createOptimizedPicture } from '../../scripts/aem.js';
+import { createOptimizedPicture, loadCSS } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import { fetchFolderProducts, formatPrice, parsePrice } from '../../scripts/products.js';
 
@@ -142,7 +142,26 @@ function filterGroup(title, id, content) {
   );
 }
 
+/**
+ * Compatibility: pages saved with the former "Vitrine" style (class showcase) are rendered
+ * as product cards by the cards block, which now reads Content Fragments itself.
+ * @param {Element} block The product-list block element
+ */
+async function renderAsProductCards(block) {
+  block.closest('.section')?.classList.replace('product-list-container', 'cards-container');
+  block.parentElement?.classList.replace('product-list-wrapper', 'cards-wrapper');
+  block.classList.remove('product-list', 'showcase');
+  block.classList.add('cards', 'products');
+  await loadCSS(`${window.hlx.codeBasePath}/blocks/cards/cards.css`);
+  const { default: decorateCards } = await import('../cards/cards.js');
+  await decorateCards(block);
+}
+
 export default async function decorate(block) {
+  if (block.classList.contains('showcase')) {
+    await renderAsProductCards(block);
+    return;
+  }
   const rows = [...block.children];
   const configRows = [];
   while (rows.length && rows[0].children.length <= 1) configRows.push(rows.shift());
