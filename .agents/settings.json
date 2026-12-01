@@ -1,0 +1,7 @@
+{
+  "enabledPlugins": {
+    "excat-figma@excat-extended": true,
+    "edge-delivery-services@excat-marketplace": true,
+    "modern-web-guidance@excat-extended": true
+  }
+}

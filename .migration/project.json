@@ -1,0 +1,14 @@
+{
+  "sites": {
+    "veste-vertice": {
+      "previewOrg": "js-cap",
+      "previewSite": "veste-vertice",
+      "contentHostUrl": "author-p189557-e2157057.adobeaemcloud.com",
+      "aemSitePath": "/content/veste-vertice",
+      "aemAssetsFolderPath": "/content/dam/veste-vertice",
+      "aemSiteName": "veste-vertice",
+      "aemSiteTitle": "Veste Vértice",
+      "baseUrl": "https://main--veste-vertice--js-cap.aem.page/"
+    }
+  }
+}
