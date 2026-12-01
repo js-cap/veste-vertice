@@ -8,6 +8,7 @@ import {
  * Product List: authored product cards with client-side filters, sorting and pagination.
  * Content contract (Universal Editor models "product-list" and "product"):
  *   leading single-cell rows = block fields: title, products per page, products folder
+ *   style "Vitrine" (class showcase): only the first N products, without filters
  *   with a products folder (/content/dam/...), products are the Content Fragments
  *   (model "Produto") in that folder, read through the persisted query below;
  *   every other row = one product, 4 cells:
@@ -109,6 +110,17 @@ function readProducts(rows) {
 
 const PERSISTED_QUERY = 'produtos-por-pasta';
 
+/** AEM web rendition generated for every image asset (much lighter than the original) */
+const WEB_RENDITION = 'jcr:content/renditions/cq5dam.web.1280.1280.jpeg';
+
+/**
+ * Prefers the AEM web rendition of a DAM image; local sample paths are used as they are.
+ * @param {string} url image URL from GraphQL
+ */
+function webRendition(url) {
+  return /^https?:\/\//.test(url) && /\.(png|jpe?g|webp|tiff?)$/i.test(url) ? `${url}/${WEB_RENDITION}` : url;
+}
+
 /**
  * Reads the "Produto" Content Fragments of a DAM folder.
  * @param {string} folder DAM folder path, e.g. /content/dam/veste-vertice/produtos/feminino
@@ -131,7 +143,7 @@ async function fetchFolderProducts(folder) {
   /* eslint-disable no-underscore-dangle -- AEM GraphQL system fields */
   return items.map((cf, index) => {
     const foto = cf.foto || {};
-    const imgSrc = (isAemAuthor() ? foto._authorUrl : foto._publishUrl) || foto._path || '';
+    const original = (isAemAuthor() ? foto._authorUrl : foto._publishUrl) || foto._path || '';
     const tamanhos = Array.isArray(cf.tamanhos) ? cf.tamanhos : [cf.tamanhos].filter(Boolean);
     return {
       index,
@@ -142,7 +154,8 @@ async function fetchFolderProducts(folder) {
       category: cf.categoria || '',
       sizes: tamanhos.map((t) => String(t).toUpperCase()),
       color: (cf.cor || '').toLowerCase(),
-      imgSrc,
+      imgSrc: webRendition(original),
+      imgFallback: original,
     };
   }).filter((p) => p.name);
   /* eslint-enable no-underscore-dangle */
@@ -159,9 +172,14 @@ function buildCard(product) {
     moveInstrumentation(product.img, pic.querySelector('img'));
     media.append(pic);
   } else if (product.imgSrc) {
-    media.append(el('picture', {}, el('img', {
+    const img = el('img', {
       src: product.imgSrc, alt: product.name, loading: 'lazy', width: 750, height: 943,
-    })));
+    });
+    // rendition missing: fall back to the original asset
+    if (product.imgFallback && product.imgFallback !== product.imgSrc) {
+      img.addEventListener('error', () => { img.src = product.imgFallback; }, { once: true });
+    }
+    media.append(el('picture', {}, img));
   } else {
     media.append(el('span', { class: 'product-card-placeholder' }, 'Foto do produto'));
   }
@@ -218,6 +236,19 @@ export default async function decorate(block) {
     }
   }
   products.forEach((p, i) => { p.index = i; });
+
+  /* ---------- Vitrine (showcase): first N products, no filters ---------- */
+  if (block.classList.contains('showcase')) {
+    const showcase = el('ul', { class: 'product-list-grid' });
+    showcase.append(...products.slice(0, pageSize).map((p) => buildCard(p)));
+    block.replaceChildren(showcase);
+    if (loadError || !products.length) {
+      block.append(el('p', { class: 'product-list-empty' }, loadError
+        ? 'Não foi possível carregar os produtos. Tente novamente mais tarde.'
+        : 'Nenhum produto nesta pasta.'));
+    }
+    return;
+  }
   products.forEach((p) => { p.card = buildCard(p); });
 
   const uid = Math.random().toString(36).slice(2, 7);
