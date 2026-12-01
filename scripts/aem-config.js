@@ -32,8 +32,9 @@ export function isLocalPreview() {
  */
 export function persistedQueryUrl(query, params = {}) {
   const origin = isAemAuthor() ? window.location.origin : AEM_PUBLISH_ORIGIN;
+  // AEM expects the whole ";name=value" segment URL-encoded
   const vars = Object.entries(params)
-    .map(([key, value]) => `;${key}=${encodeURIComponent(value)}`)
+    .map(([key, value]) => encodeURIComponent(`;${key}=${value}`))
     .join('');
   return `${origin}/graphql/execute.json/${GRAPHQL_CONFIGURATION}/${query}${vars}`;
 }
