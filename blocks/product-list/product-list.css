@@ -501,11 +501,6 @@
   text-align: center;
 }
 
-/* Vitrine (showcase): product cards only, e.g. "Novidades da semana" on the home page */
-.product-list.showcase {
-  --pl-gap-y: 32px;
-}
-
 @media (width >= 600px) {
   .product-list {
     --pl-gap-x: 24px;
@@ -516,10 +511,6 @@
   .product-list {
     --pl-columns: 3;
     --pl-gap-y: 48px;
-  }
-
-  .product-list.showcase {
-    --pl-columns: 4;
   }
 
   .product-list .product-list-header-inner {

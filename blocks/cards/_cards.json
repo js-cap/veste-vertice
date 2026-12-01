@@ -57,6 +57,23 @@
               "value": "products"
             }
           ]
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "folder",
+          "label": "Pasta de produtos",
+          "description": "Opcional. Pasta do DAM com Content Fragments de Produto: os primeiros produtos (pelo campo Ordem) viram cards. Use com o estilo Produtos.",
+          "validation": {
+            "rootPath": "/content/dam/veste-vertice"
+          }
+        },
+        {
+          "component": "number",
+          "valueType": "number",
+          "name": "limit",
+          "label": "Quantidade de produtos",
+          "value": 4
         }
       ]
     },

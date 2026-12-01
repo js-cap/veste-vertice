@@ -231,6 +231,23 @@
             "value": "products"
           }
         ]
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "folder",
+        "label": "Pasta de produtos",
+        "description": "Opcional. Pasta do DAM com Content Fragments de Produto: os primeiros produtos (pelo campo Ordem) viram cards. Use com o estilo Produtos.",
+        "validation": {
+          "rootPath": "/content/dam/veste-vertice"
+        }
+      },
+      {
+        "component": "number",
+        "valueType": "number",
+        "name": "limit",
+        "label": "Quantidade de produtos",
+        "value": 4
       }
     ]
   },
@@ -329,7 +346,7 @@
         "component": "number",
         "valueType": "number",
         "name": "pageSize",
-        "label": "Produtos por página (na Vitrine: quantos mostrar)",
+        "label": "Produtos por página",
         "value": 9
       },
       {
@@ -341,24 +358,6 @@
         "validation": {
           "rootPath": "/content/dam/veste-vertice"
         }
-      },
-      {
-        "component": "select",
-        "name": "classes",
-        "value": "",
-        "label": "Estilo",
-        "valueType": "string",
-        "description": "Vitrine: mostra só os primeiros produtos da pasta, sem filtros (ex.: Novidades da semana).",
-        "options": [
-          {
-            "name": "Lista completa",
-            "value": ""
-          },
-          {
-            "name": "Vitrine",
-            "value": "showcase"
-          }
-        ]
       }
     ]
   },
