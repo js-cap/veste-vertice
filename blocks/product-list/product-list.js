@@ -127,7 +127,7 @@ async function fetchFolderProducts(folder) {
   const resp = await fetch(url, options);
   if (!resp.ok) throw new Error(`${resp.status} ${url}`);
   const json = await resp.json();
-  const items = json?.data?.produtoList?.items || [];
+  const items = json?.data?.produtoVesteVerticeList?.items || [];
   /* eslint-disable no-underscore-dangle -- AEM GraphQL system fields */
   return items.map((cf, index) => {
     const foto = cf.foto || {};
