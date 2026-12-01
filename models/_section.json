@@ -31,8 +31,16 @@
           "label": "Style",
           "options": [
             {
-              "name": "Highlight",
-              "value": "highlight"
+              "name": "Fundo branco",
+              "value": "white"
+            },
+            {
+              "name": "Fundo areia",
+              "value": "sand"
+            },
+            {
+              "name": "Fundo escuro",
+              "value": "dark"
             }
           ]
         }
@@ -50,7 +58,10 @@
         "hero",
         "cards",
         "columns",
-        "fragment"
+        "fragment",
+        "banner",
+        "breadcrumb",
+        "product-list"
       ]
     }
   ]

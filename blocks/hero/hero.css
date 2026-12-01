@@ -1,37 +1,99 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
-  padding: 0;
-}
-
+/* Figma: Home – Desktop > Hero (3:17) */
 .hero {
+  --hero-text-bg: var(--color-sand);
+  --hero-media-bg: var(--color-olive);
+  --hero-min-height: 640px;
+  --hero-padding: 48px var(--page-gutter);
+  --hero-gap: 20px;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  background-color: var(--hero-text-bg);
+}
+
+.hero .hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--hero-padding);
+}
+
+.hero .hero-content > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hero-gap);
+  max-width: 680px;
+}
+
+.hero .hero-content > div > * {
+  margin: 0;
+}
+
+.hero .hero-eyebrow {
+  color: var(--color-terracotta);
+  font-size: var(--eyebrow-font-size);
+  font-weight: 500;
+  line-height: var(--eyebrow-line-height);
+  letter-spacing: var(--eyebrow-letter-spacing);
+  text-transform: uppercase;
+}
+
+.hero h1,
+.hero h2 {
+  color: var(--color-ink);
+  font-size: var(--heading-font-size-xxl);
+  line-height: 1;
+}
+
+.hero .hero-content p:not(.hero-eyebrow, .button-wrapper) {
+  color: var(--color-muted);
+  font-size: var(--body-font-size-l);
+  line-height: 28px;
+}
+
+.hero .hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 4px;
+}
+
+.hero .hero-media {
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  order: 2;
+  aspect-ratio: 1 / 1;
+  background-color: var(--hero-media-bg);
+  overflow: hidden;
 }
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
+.hero .hero-media > div,
+.hero .hero-media picture {
+  display: block;
+  height: 100%;
 }
 
-.hero picture {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
-}
-
-.hero img {
-  object-fit: cover;
+.hero .hero-media img {
+  display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
 @media (width >= 900px) {
   .hero {
-    padding: 40px 32px;
+    --hero-padding: 64px var(--page-gutter);
+    --hero-gap: 24px;
+
+    grid-template-columns: 5fr 4fr;
+    min-height: var(--hero-min-height);
+  }
+
+  .hero .hero-media {
+    aspect-ratio: auto;
+  }
+
+  .hero .hero-media > div {
+    position: absolute;
+    inset: 0;
   }
 }

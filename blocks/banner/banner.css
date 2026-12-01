@@ -1,0 +1,78 @@
+/* Figma: Home > Banner Outlet (3:87) */
+.banner {
+  --banner-color: var(--color-cream);
+  --banner-padding: 56px var(--page-gutter);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  box-sizing: border-box;
+  max-width: calc(var(--content-max-width) + 2 * var(--page-gutter));
+  margin: 0 auto;
+  padding: var(--banner-padding);
+  color: var(--banner-color);
+}
+
+.banner-wrapper {
+  --banner-bg: var(--color-ink);
+
+  background-color: var(--banner-bg);
+}
+
+.banner-wrapper:has(.banner.sand) {
+  --banner-bg: var(--color-sand);
+}
+
+.banner-wrapper:has(.banner.terracotta) {
+  --banner-bg: var(--color-terracotta);
+}
+
+.banner.sand {
+  --banner-color: var(--color-ink);
+}
+
+.banner .banner-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 720px;
+}
+
+.banner .banner-content > * {
+  margin: 0;
+}
+
+.banner .banner-eyebrow {
+  font-size: var(--eyebrow-font-size);
+  font-weight: 500;
+  line-height: var(--eyebrow-line-height);
+  letter-spacing: var(--eyebrow-letter-spacing);
+  text-transform: uppercase;
+}
+
+.banner :is(h1, h2, h3) {
+  color: inherit;
+  font-size: var(--heading-font-size-xl);
+  line-height: 1.08;
+}
+
+.banner .banner-actions {
+  flex-shrink: 0;
+}
+
+@media (width >= 900px) {
+  .banner {
+    --banner-padding: 64px var(--page-gutter);
+
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  .banner :is(h1, h2, h3) {
+    font-size: 52px;
+    line-height: 56px;
+  }
+}

@@ -110,6 +110,23 @@ export function decorateButtons(main) {
 }
 
 /**
+ * Marks default content made of only a heading and one "see all" link,
+ * so the heading and the link can share one row.
+ * @param {Element} main The main element
+ */
+function decorateHeadingRows(main) {
+  main.querySelectorAll('.section > .default-content-wrapper').forEach((wrapper) => {
+    const [heading, para, ...rest] = wrapper.children;
+    if (rest.length || !heading || !para) return;
+    const link = para.querySelector('a');
+    if (heading.tagName === 'H2' && para.tagName === 'P' && link
+      && para.textContent.trim() === link.textContent.trim()) {
+      wrapper.classList.add('heading-row');
+    }
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -120,6 +137,7 @@ export function decorateMain(main) {
   decorateSections(main);
   decorateBlocks(main);
   decorateButtons(main);
+  decorateHeadingRows(main);
 }
 
 /**
@@ -127,7 +145,7 @@ export function decorateMain(main) {
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
-  document.documentElement.lang = 'en';
+  document.documentElement.lang = 'pt-BR';
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {

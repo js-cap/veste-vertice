@@ -1,20 +1,202 @@
+/* Figma: Rodapé Desktop (15:40) / Rodapé Mobile (15:83) */
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  background-color: var(--color-sand);
+  color: var(--color-ink);
+  font-size: var(--body-font-size-s);
+  line-height: 20px;
 }
 
-footer .footer > div {
+footer .footer-inner {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: calc(var(--content-max-width) + 2 * var(--page-gutter));
   margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+  padding: 48px var(--page-gutter) 0;
 }
 
-footer .footer p {
+footer .footer-inner > .section > div {
+  margin: 0;
+  padding: 0;
+}
+
+footer .footer p,
+footer .footer ul,
+footer .footer h2,
+footer .footer h3,
+footer .footer h4 {
   margin: 0;
 }
 
+footer .footer ul {
+  list-style: none;
+  padding: 0;
+}
+
+footer .footer a:any-link {
+  color: var(--color-muted);
+}
+
+footer .footer a:any-link:hover {
+  color: var(--color-ink);
+}
+
+/* brand */
+footer .footer-brand {
+  padding-bottom: 32px;
+}
+
+footer .footer-brand .footer-brand-name {
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 30px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+footer .footer-brand p:not(.footer-brand-name) {
+  max-width: 280px;
+  margin-top: 12px;
+  color: var(--color-muted);
+}
+
+footer .footer-brand .footer-brand-name a:any-link {
+  color: var(--color-ink);
+}
+
+/* link columns (accordion on mobile) */
+footer .footer-column {
+  border-top: 1px solid var(--color-line);
+}
+
+footer .footer-column:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+footer .footer-column :is(h2, h3, h4) {
+  font-family: var(--body-font-family);
+  font-size: var(--eyebrow-font-size);
+  font-weight: 500;
+  line-height: var(--eyebrow-line-height);
+  letter-spacing: var(--eyebrow-letter-spacing);
+  text-transform: uppercase;
+}
+
+footer .footer-column button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  padding: 18px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+footer .footer-column button::after {
+  content: '+';
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+footer .footer-column button[aria-expanded='true']::after {
+  content: '–';
+}
+
+footer .footer-column-links {
+  padding-bottom: 16px;
+}
+
+footer .footer-column-links li + li {
+  margin-top: 12px;
+}
+
+footer .footer-column :is(h2, h3, h4):has(button[aria-expanded='false']) + .footer-column-links {
+  display: none;
+}
+
+/* legal row */
+footer .footer-legal {
+  padding: 24px 0 32px;
+}
+
+footer .footer-legal .default-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+footer .footer-legal ul {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+footer .footer-legal li + li::before {
+  content: '·';
+  margin: 0 8px;
+}
+
 @media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+  footer .footer-inner {
+    grid-template-columns: 280px 1fr;
+    column-gap: 64px;
+    padding-top: 80px;
+  }
+
+  footer .footer-brand,
+  footer .footer-links {
+    padding-bottom: 56px;
+  }
+
+  footer .footer-brand .footer-brand-name {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  footer .footer-columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 64px;
+  }
+
+  footer .footer-column,
+  footer .footer-column:last-child {
+    border: 0;
+  }
+
+  footer .footer-column button {
+    padding: 0 0 16px;
+    cursor: default;
+  }
+
+  footer .footer-column button::after,
+  footer .footer-column button[aria-expanded='true']::after {
+    content: none;
+  }
+
+  footer .footer-column-links {
+    padding-bottom: 0;
+  }
+
+  footer .footer-legal {
+    grid-column: 1 / -1;
+    padding: 32px 0 48px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  footer .footer-legal .default-content-wrapper {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
 }
