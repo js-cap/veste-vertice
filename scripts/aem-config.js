@@ -6,8 +6,8 @@
 
 export const AEM_PUBLISH_ORIGIN = 'https://publish-p189557-e2157057.adobeaemcloud.com';
 
-/** GraphQL configuration (= /conf/veste-vertice) holding the persisted queries */
-export const GRAPHQL_CONFIGURATION = 'veste-vertice';
+/** GraphQL configuration (= /conf/capgemini) holding the Produto model and persisted queries */
+export const GRAPHQL_CONFIGURATION = 'capgemini';
 
 /** Sites root of this project in AEM, removed from page paths on Edge Delivery */
 export const AEM_SITE_ROOT = '/content/veste-vertice';
