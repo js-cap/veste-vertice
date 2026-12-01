@@ -32,8 +32,12 @@ export function isLocalPreview() {
  */
 export function persistedQueryUrl(query, params = {}) {
   const origin = isAemAuthor() ? window.location.origin : AEM_PUBLISH_ORIGIN;
+  // On AEM Publish, add the site host to the cache key: the CDN caches responses without
+  // varying on Origin, so a request made without an Origin header (curl, crawlers) would
+  // otherwise be served to browsers without CORS headers. AEM ignores unknown variables.
+  const all = isAemAuthor() ? params : { ...params, site: window.location.hostname };
   // AEM expects the whole ";name=value" segment URL-encoded
-  const vars = Object.entries(params)
+  const vars = Object.entries(all)
     .map(([key, value]) => encodeURIComponent(`;${key}=${value}`))
     .join('');
   return `${origin}/graphql/execute.json/${GRAPHQL_CONFIGURATION}/${query}${vars}`;
