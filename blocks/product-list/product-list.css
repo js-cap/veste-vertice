@@ -592,3 +592,10 @@
     line-height: 24px;
   }
 }
+
+.product-list .product-card-coupon {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-olive);
+  font-size: var(--body-font-size-s);
+}

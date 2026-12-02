@@ -300,7 +300,8 @@
 
 /* the campaign price is reached with the coupon, applied in the bag */
 .product-detail .product-detail-coupon {
-  margin: 4px 0 0;
+  display: block;
+  margin-top: 4px;
   color: var(--color-olive);
   font-size: var(--body-font-size-s);
 }

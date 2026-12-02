@@ -61,10 +61,8 @@ function priceBlock(product, className) {
   const price = el('p', { class: className });
   if (product.oldPrice > product.price) {
     price.append(
-      el('span', { class: 'product-detail-sr' }, 'De '),
-      el('s', { class: 'product-detail-price-old' }, formatPrice(product.oldPrice)),
-      el('span', { class: 'product-detail-sr' }, ' por '),
-      el('span', { class: 'product-detail-price-now' }, formatPrice(product.price)),
+      formatPrice(product.oldPrice),
+      el('span', { class: 'product-detail-coupon' }, `${formatPrice(product.price)} com o cupom `, el('strong', {}, COUPON)),
     );
   } else {
     price.textContent = formatPrice(product.price);
@@ -232,7 +230,6 @@ export default async function decorate(block) {
     product.category && el('p', { class: 'product-detail-eyebrow' }, product.category),
     el('h1', {}, product.name),
     priceBlock(product, 'product-detail-price'),
-    product.campaign && el('p', { class: 'product-detail-coupon' }, 'Preço com o cupom ', el('strong', {}, COUPON), ', aplicado na sacola.'),
     buySection(product),
     el(
       'ul',

@@ -3,6 +3,7 @@ import { moveInstrumentation } from '../../scripts/scripts.js';
 import {
   fetchCampaignProducts, fetchFolderProducts, formatPrice, parsePrice,
 } from '../../scripts/products.js';
+import { COUPON } from '../../scripts/bag.js';
 
 /*
  * Product List: authored product cards with client-side filters, sorting and pagination.
@@ -141,12 +142,10 @@ export function buildCard(product) {
   if (!Number.isNaN(product.price)) {
     const price = el('p', { class: 'product-card-price' });
     if (product.oldPrice > product.price) {
-      price.classList.add('product-card-price-campaign');
+      // the campaign price only exists with the coupon, so the regular price stays on show
       price.append(
-        el('span', { class: 'product-card-sr' }, 'De '),
-        el('s', { class: 'product-card-price-old' }, formatPrice(product.oldPrice)),
-        el('span', { class: 'product-card-sr' }, ' por '),
-        el('span', { class: 'product-card-price-now' }, formatPrice(product.price)),
+        formatPrice(product.oldPrice),
+        el('span', { class: 'product-card-coupon' }, `${formatPrice(product.price)} com o cupom ${COUPON}`),
       );
     } else {
       price.textContent = formatPrice(product.price);
