@@ -105,8 +105,8 @@ export default function decorate(block) {
       const result = applyCoupon(input.value);
       message = { ok: result.ok, text: result.message };
       focus = 'coupon';
-      // a failed coupon changes nothing in the bag, so draw again by hand
-      if (!result.ok) render(); // eslint-disable-line no-use-before-define
+      // the bag redrew itself (if the coupon applied) before the message was set: draw again
+      render(); // eslint-disable-line no-use-before-define
     });
     input.dataset.focus = 'coupon';
     return form;
