@@ -327,13 +327,15 @@ main > .section > div + div {
 /* full-bleed sections whose block brings its own spacing */
 main > .section.hero-container,
 main > .section.banner-container,
-main > .section.product-list-container {
+main > .section.product-list-container,
+main > .section.product-detail-container {
   padding: 0;
 }
 
 main > .section.hero-container > div,
 main > .section.banner-container > div,
-main > .section.product-list-container > div {
+main > .section.product-list-container > div,
+main > .section.product-detail-container > div {
   max-width: none;
   padding: 0;
 }

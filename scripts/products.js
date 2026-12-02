@@ -21,6 +21,12 @@ export function parsePrice(text) {
 
 const PERSISTED_QUERY = 'produtos-por-pasta';
 
+/** DAM folder with one subfolder per department, each holding the product Content Fragments */
+const PRODUCTS_ROOT = '/content/dam/veste-vertice/produtos/';
+
+/** Product page template: one page for every product, chosen by ?p=<folder>/<fragment> */
+const PRODUCT_PAGE = '/content/veste-vertice/produto';
+
 /**
  * One request for a folder with a campaign. "base" has the products of the folder (master) and
  * "camp" has the same products read with the campaign variation: _variation is the campaign name
@@ -42,6 +48,16 @@ export function webRendition(url) {
 }
 
 /**
+ * URL of the product page of a Content Fragment (the page template with ?p=<folder>/<name>).
+ * @param {string} cfPath e.g. /content/dam/veste-vertice/produtos/masculino/polo-piquet
+ * @returns {string} empty when the fragment is not under the products folder
+ */
+export function productUrl(cfPath) {
+  if (!cfPath || !cfPath.startsWith(PRODUCTS_ROOT)) return '';
+  return `${pageUrl(PRODUCT_PAGE)}?p=${cfPath.slice(PRODUCTS_ROOT.length)}`;
+}
+
+/**
  * Maps GraphQL items of the "Produto" model to the shape used by the blocks.
  * @param {Array} items items of produtoVesteVerticeList
  * @returns {Array} products in the same shape as authored items
@@ -57,7 +73,8 @@ function mapItems(items) {
       cfPath: cf._path,
       name: cf.nome || '',
       price: typeof cf.preco === 'number' ? cf.preco : parsePrice(String(cf.preco ?? '')),
-      link: pageUrl(cf.link?._path || ''),
+      // the authored link wins; otherwise every product opens the product page template
+      link: pageUrl(cf.link?._path || '') || productUrl(cf._path),
       category: cf.categoria || '',
       sizes: tamanhos.map((t) => String(t).toUpperCase()),
       color: (cf.cor || '').toLowerCase(),
@@ -139,4 +156,23 @@ export async function fetchCampaignProducts(folder, campaign, { only = false } =
     };
   });
   return only ? products.filter((p) => p.campaign) : products;
+}
+
+/**
+ * Reads one product (and the others of its folder) for the product page.
+ * @param {string} key "<folder>/<fragment>" from the ?p= parameter, e.g. masculino/polo-piquet
+ * @param {string} [campaign] variation name, e.g. "blackfriday"
+ * @returns {Promise<{product: Object, folder: string, others: Array}|null>} null when the key
+ *   is not valid or the product does not exist
+ */
+export async function fetchProduct(key, campaign) {
+  if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(key || '')) return null;
+  const [department, name] = key.split('/');
+  const folder = `${PRODUCTS_ROOT}${department}`;
+  const products = campaign
+    ? await fetchCampaignProducts(folder, campaign)
+    : await fetchFolderProducts(folder);
+  const product = products.find((p) => p.cfPath === `${folder}/${name}`);
+  if (!product) return null;
+  return { product, folder: department, others: products.filter((p) => p !== product) };
 }
