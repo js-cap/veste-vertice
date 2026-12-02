@@ -333,6 +333,29 @@
     ]
   },
   {
+    "id": "product-detail",
+    "fields": [
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "campaign",
+        "label": "Campanha",
+        "description": "Campanha sazonal (variação dos Content Fragments). Os produtos que têm a variação mostram o preço e o selo da campanha. O produto exibido vem do endereço da página (?p=pasta/produto).",
+        "value": "",
+        "options": [
+          {
+            "name": "Nenhuma",
+            "value": ""
+          },
+          {
+            "name": "Black Friday (preço da campanha nos produtos elegíveis)",
+            "value": "campanha:blackfriday"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "product-list",
     "fields": [
       {

@@ -18,7 +18,8 @@
       "fragment",
       "banner",
       "breadcrumb",
-      "product-list"
+      "product-list",
+      "product-detail"
     ]
   },
   {
