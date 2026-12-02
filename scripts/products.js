@@ -1,7 +1,7 @@
 /*
  * Products from Content Fragments (model "Produto Veste Vertice"), shared by the
  * product-list and cards blocks. Read through the AEM persisted queries
- * capgemini/produtos-por-pasta and capgemini/produtos-com-campanha (AEM Author in the
+ * capgemini/produtos-por-pasta and capgemini/produtos-com-campanha-v2 (AEM Author in the
  * Universal Editor, AEM Publish on the site, sample data in the local preview).
  */
 import {
@@ -22,11 +22,13 @@ export function parsePrice(text) {
 const PERSISTED_QUERY = 'produtos-por-pasta';
 
 /**
- * One request for a folder with a campaign: "camp" has every product of the folder read with
- * the campaign variation (products without it come from the master, _variation "master") and
- * "base" has the regular (master) prices, used as the old price.
+ * One request for a folder with a campaign. "base" has the products of the folder (master) and
+ * "camp" has the same products read with the campaign variation: _variation is the campaign name
+ * for the products that have it and "master" for the others (AEM falls back to the master).
+ * Only the price is taken from the variation, so everything else (name, sizes, photo) keeps
+ * following the master, even though a variation starts as a copy of it. Short CDN cache.
  */
-const CAMPAIGN_QUERY = 'produtos-com-campanha';
+const CAMPAIGN_QUERY = 'produtos-com-campanha-v2';
 
 /** AEM web rendition generated for every image asset (much lighter than the original) */
 const WEB_RENDITION = 'jcr:content/renditions/cq5dam.web.1280.1280.jpeg';
@@ -53,7 +55,6 @@ function mapItems(items) {
     return {
       index,
       cfPath: cf._path,
-      variation: cf._variation,
       name: cf.nome || '',
       price: typeof cf.preco === 'number' ? cf.preco : parsePrice(String(cf.preco ?? '')),
       link: pageUrl(cf.link?._path || ''),
@@ -104,9 +105,9 @@ export async function fetchFolderProducts(folder) {
 
 /**
  * Reads the products of a DAM folder applying a campaign (Content Fragment variation) in a
- * single request. Products that have the variation get the campaign data (price and, if the
- * variation has one, the photo) and keep the regular price in oldPrice; the others are the
- * regular products. If the campaign cannot be read, the regular products are returned.
+ * single request. Products that have the variation get the campaign price and keep the regular
+ * price in oldPrice; the others are the regular products. If the campaign cannot be read, the
+ * regular products are returned.
  * @param {string} folder DAM folder path
  * @param {string} campaign variation name, e.g. "blackfriday"
  * @param {{only?: boolean}} options only: keep just the products that are in the campaign
@@ -122,13 +123,20 @@ export async function fetchCampaignProducts(folder, campaign, { only = false } =
     console.error(`products: campanha "${campaign}" indisponível`, e);
     return only ? [] : fetchFolderProducts(folder);
   }
-  // eslint-disable-next-line no-underscore-dangle -- AEM GraphQL system field
-  const regular = new Map((data.base?.items || []).map((cf) => [cf._path, cf.preco]));
-  const products = mapItems(data.camp?.items || []).map((product) => {
-    if (product.variation !== campaign) return product;
-    const regularPrice = regular.get(product.cfPath);
-    const discounted = typeof regularPrice === 'number' && product.price < regularPrice;
-    return { ...product, campaign, oldPrice: discounted ? regularPrice : undefined };
+  /* eslint-disable no-underscore-dangle -- AEM GraphQL system fields */
+  const prices = new Map((data.camp?.items || [])
+    .filter((cf) => cf._variation === campaign && typeof cf.preco === 'number')
+    .map((cf) => [cf._path, cf.preco]));
+  /* eslint-enable no-underscore-dangle */
+  const products = mapItems(data.base?.items || []).map((product) => {
+    if (!prices.has(product.cfPath)) return product;
+    const price = prices.get(product.cfPath);
+    return {
+      ...product,
+      campaign,
+      price,
+      oldPrice: price < product.price ? product.price : undefined,
+    };
   });
   return only ? products.filter((p) => p.campaign) : products;
 }
