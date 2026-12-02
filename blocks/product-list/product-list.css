@@ -391,6 +391,7 @@
 }
 
 .product-list .product-card-image {
+  position: relative;
   display: grid;
   place-items: center;
   aspect-ratio: var(--pl-image-ratio);
@@ -450,6 +451,40 @@
 
 .product-list .product-card-price {
   color: var(--color-muted);
+}
+
+/* campaign (Content Fragment variation): badge on the photo and old price struck through */
+.product-list .product-card-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 10px;
+  background-color: var(--color-terracotta);
+  color: var(--color-white);
+  font-size: var(--eyebrow-font-size);
+  font-weight: 500;
+  line-height: var(--eyebrow-line-height);
+  letter-spacing: var(--eyebrow-letter-spacing);
+  text-transform: uppercase;
+}
+
+.product-list .product-card-price-old {
+  margin-right: 8px;
+  color: var(--color-muted);
+}
+
+.product-list .product-card-price-now {
+  color: var(--color-terracotta);
+  font-weight: 500;
+}
+
+.product-list .product-card-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .product-list .product-list-empty {
