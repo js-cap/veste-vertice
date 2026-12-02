@@ -1,8 +1,8 @@
 /*
  * Products from Content Fragments (model "Produto Veste Vertice"), shared by the
- * product-list and cards blocks. Read through the AEM persisted query
- * capgemini/produtos-por-pasta (AEM Author in the Universal Editor, AEM Publish on the
- * site, sample data in the local preview).
+ * product-list and cards blocks. Read through the AEM persisted queries
+ * capgemini/produtos-por-pasta and capgemini/produtos-com-campanha (AEM Author in the
+ * Universal Editor, AEM Publish on the site, sample data in the local preview).
  */
 import {
   isLocalPreview, isAemAuthor, pageUrl, persistedQueryUrl,
@@ -21,8 +21,12 @@ export function parsePrice(text) {
 
 const PERSISTED_QUERY = 'produtos-por-pasta';
 
-/** Same fields, restricted to products that have the campaign variation (e.g. "blackfriday") */
-const CAMPAIGN_QUERY = 'produtos-por-campanha';
+/**
+ * One request for a folder with a campaign: "camp" has every product of the folder read with
+ * the campaign variation (products without it come from the master, _variation "master") and
+ * "base" has the regular (master) prices, used as the old price.
+ */
+const CAMPAIGN_QUERY = 'produtos-com-campanha';
 
 /** AEM web rendition generated for every image asset (much lighter than the original) */
 const WEB_RENDITION = 'jcr:content/renditions/cq5dam.web.1280.1280.jpeg';
@@ -49,6 +53,7 @@ function mapItems(items) {
     return {
       index,
       cfPath: cf._path,
+      variation: cf._variation,
       name: cf.nome || '',
       price: typeof cf.preco === 'number' ? cf.preco : parsePrice(String(cf.preco ?? '')),
       link: pageUrl(cf.link?._path || ''),
@@ -63,18 +68,18 @@ function mapItems(items) {
 }
 
 /**
- * Runs a persisted query and returns the items of produtoVesteVerticeList.
+ * Runs a persisted query and returns the "data" of the response.
  * @param {string} query persisted query name
  * @param {Object<string, string>} params query variables
  */
-async function fetchItems(query, params) {
+async function fetchData(query, params) {
   const options = {};
   if (isAemAuthor()) options.credentials = 'include';
   const url = persistedQueryUrl(query, params);
   const resp = await fetch(url, options);
   if (!resp.ok) throw new Error(`${resp.status} ${url}`);
   const json = await resp.json();
-  return json?.data?.produtoVesteVerticeList?.items || [];
+  return json?.data || {};
 }
 
 const folderParam = (folder) => folder.replace(/\/?$/, '/');
@@ -93,47 +98,37 @@ export async function fetchFolderProducts(folder) {
     const json = await resp.json();
     return mapItems(json?.data?.produtoVesteVerticeList?.items || []);
   }
-  return mapItems(await fetchItems(PERSISTED_QUERY, { pasta: folderParam(folder) }));
+  const data = await fetchData(PERSISTED_QUERY, { pasta: folderParam(folder) });
+  return mapItems(data.produtoVesteVerticeList?.items || []);
 }
 
 /**
- * Reads the products of a DAM folder applying a campaign (Content Fragment variation).
- * Products that have the variation get the campaign price (and photo, if the variation has
- * one) and keep the regular price in oldPrice; every other field comes from the master, so
- * later edits to name, sizes or photos are not lost. If the campaign cannot be read, the
- * regular products are returned.
+ * Reads the products of a DAM folder applying a campaign (Content Fragment variation) in a
+ * single request. Products that have the variation get the campaign data (price and, if the
+ * variation has one, the photo) and keep the regular price in oldPrice; the others are the
+ * regular products. If the campaign cannot be read, the regular products are returned.
  * @param {string} folder DAM folder path
  * @param {string} campaign variation name, e.g. "blackfriday"
  * @param {{only?: boolean}} options only: keep just the products that are in the campaign
  * @returns {Promise<Array>}
  */
 export async function fetchCampaignProducts(folder, campaign, { only = false } = {}) {
-  const products = await fetchFolderProducts(folder);
-  if (isLocalPreview()) return products;
-  let overrides;
+  if (isLocalPreview()) return fetchFolderProducts(folder);
+  let data;
   try {
-    overrides = mapItems(await fetchItems(CAMPAIGN_QUERY, {
-      pasta: folderParam(folder),
-      campanha: campaign,
-    }));
+    data = await fetchData(CAMPAIGN_QUERY, { pasta: folderParam(folder), campanha: campaign });
   } catch (e) {
     // eslint-disable-next-line no-console
     console.error(`products: campanha "${campaign}" indisponível`, e);
-    return only ? [] : products;
+    return only ? [] : fetchFolderProducts(folder);
   }
-  const byPath = new Map(overrides.map((p) => [p.cfPath, p]));
-  const merged = products.map((product) => {
-    const override = byPath.get(product.cfPath);
-    if (!override) return product;
-    const hasPrice = !Number.isNaN(override.price);
-    const discounted = hasPrice && override.price < product.price;
-    return {
-      ...product,
-      campaign,
-      price: hasPrice ? override.price : product.price,
-      oldPrice: discounted ? product.price : undefined,
-      ...(override.imgSrc ? { imgSrc: override.imgSrc, imgFallback: override.imgFallback } : {}),
-    };
+  // eslint-disable-next-line no-underscore-dangle -- AEM GraphQL system field
+  const regular = new Map((data.base?.items || []).map((cf) => [cf._path, cf.preco]));
+  const products = mapItems(data.camp?.items || []).map((product) => {
+    if (product.variation !== campaign) return product;
+    const regularPrice = regular.get(product.cfPath);
+    const discounted = typeof regularPrice === 'number' && product.price < regularPrice;
+    return { ...product, campaign, oldPrice: discounted ? regularPrice : undefined };
   });
-  return only ? merged.filter((p) => p.campaign) : merged;
+  return only ? products.filter((p) => p.campaign) : products;
 }
