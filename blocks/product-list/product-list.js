@@ -1,11 +1,15 @@
 import { createOptimizedPicture, loadCSS } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
-import { fetchFolderProducts, formatPrice, parsePrice } from '../../scripts/products.js';
+import {
+  fetchCampaignProducts, fetchFolderProducts, formatPrice, parsePrice,
+} from '../../scripts/products.js';
 
 /*
  * Product List: authored product cards with client-side filters, sorting and pagination.
  * Content contract (Universal Editor models "product-list" and "product"):
- *   leading single-cell rows = block fields: title, products per page, products folder
+ *   leading single-cell rows = block fields: title, products per page, products folder,
+ *   campaign ("campanha:<variação>" = campaign prices on every product that has the variation,
+ *   "somente:<variação>" = list only the products of the campaign)
  *   with a products folder (/content/dam/...), products are the Content Fragments
  *   (model "Produto") in that folder, read through the persisted query below;
  *   every other row = one product, 4 cells:
@@ -23,6 +27,11 @@ const COLORS = {
 };
 
 const SIZE_ORDER = ['PP', 'P', 'M', 'G', 'GG', 'XG', 'UN'];
+
+const CAMPAIGN_FIELD = /^(campanha|somente):([a-z0-9-]+)$/;
+const CAMPAIGN_LABELS = { blackfriday: 'Black Friday' };
+const campaignLabel = (name) => CAMPAIGN_LABELS[name]
+  || name.charAt(0).toUpperCase() + name.slice(1);
 
 const SORTS = [
   { value: 'relevance', label: 'Mais relevantes' },
@@ -117,6 +126,9 @@ function buildCard(product) {
   } else {
     media.append(el('span', { class: 'product-card-placeholder' }, 'Foto do produto'));
   }
+  if (product.campaign) {
+    media.append(el('span', { class: 'product-card-badge' }, campaignLabel(product.campaign)));
+  }
 
   const name = el('p', { class: 'product-card-name' });
   if (product.link) {
@@ -127,7 +139,19 @@ function buildCard(product) {
   }
   const body = el('div', { class: 'product-card-body' }, name);
   if (!Number.isNaN(product.price)) {
-    body.append(el('p', { class: 'product-card-price' }, formatPrice(product.price)));
+    const price = el('p', { class: 'product-card-price' });
+    if (product.oldPrice > product.price) {
+      price.classList.add('product-card-price-campaign');
+      price.append(
+        el('span', { class: 'product-card-sr' }, 'De '),
+        el('s', { class: 'product-card-price-old' }, formatPrice(product.oldPrice)),
+        el('span', { class: 'product-card-sr' }, ' por '),
+        el('span', { class: 'product-card-price-now' }, formatPrice(product.price)),
+      );
+    } else {
+      price.textContent = formatPrice(product.price);
+    }
+    body.append(price);
   }
   li.append(media, body);
   return li;
@@ -170,9 +194,12 @@ export default async function decorate(block) {
   let title = '';
   let pageSize = 9;
   let folder = '';
+  let campaign = null;
   configRows.forEach((row) => {
     const value = row.querySelector('a[href]')?.getAttribute('href') || row.textContent.trim();
-    if (value.startsWith('/content/dam/')) folder = value.replace(/\.html$/, '');
+    const campaignMatch = value.match(CAMPAIGN_FIELD);
+    if (campaignMatch) campaign = { only: campaignMatch[1] === 'somente', name: campaignMatch[2] };
+    else if (value.startsWith('/content/dam/')) folder = value.replace(/\.html$/, '');
     else if (/^\d+$/.test(value)) pageSize = parseInt(value, 10) || 9;
     else if (value && !title) title = value;
   });
@@ -181,7 +208,10 @@ export default async function decorate(block) {
   let loadError = false;
   if (folder) {
     try {
-      products = [...await fetchFolderProducts(folder), ...products];
+      const fetched = campaign
+        ? await fetchCampaignProducts(folder, campaign.name, { only: campaign.only })
+        : await fetchFolderProducts(folder);
+      products = [...fetched, ...products];
     } catch (e) {
       loadError = true;
       // eslint-disable-next-line no-console
