@@ -1,0 +1,270 @@
+.bag .bag-inner {
+  box-sizing: border-box;
+  max-width: calc(var(--content-max-width) + 2 * var(--page-gutter));
+  margin: 0 auto;
+  padding: 24px var(--page-gutter) var(--section-spacing);
+}
+
+.bag h1 {
+  margin: 0 0 24px;
+  font-size: var(--heading-font-size-l);
+  line-height: 1.1;
+}
+
+.bag .bag-layout {
+  display: grid;
+  gap: 32px;
+}
+
+.bag .bag-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bag .bag-item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.bag .bag-item:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.bag .bag-thumb {
+  display: block;
+  aspect-ratio: 4 / 5;
+  background-color: var(--color-sand);
+}
+
+.bag .bag-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bag .bag-item-body p {
+  margin: 0;
+}
+
+.bag .bag-item-name a:any-link {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.bag .bag-item-meta {
+  margin-top: 4px;
+  color: var(--color-muted);
+  font-size: var(--body-font-size-s);
+}
+
+.bag .bag-item-price {
+  margin-top: 8px;
+}
+
+.bag .bag-item-price s {
+  margin-right: 4px;
+  color: var(--color-muted);
+}
+
+.bag .bag-item-note {
+  margin-top: 8px;
+  color: var(--color-muted);
+  font-size: var(--body-font-size-s);
+}
+
+.bag .bag-item-note-ok {
+  color: var(--color-olive);
+  font-weight: 500;
+}
+
+.bag .bag-item-note-warn {
+  color: var(--color-terracotta);
+}
+
+.bag .bag-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.bag .bag-qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-white);
+}
+
+.bag .bag-qty span {
+  min-width: 32px;
+  text-align: center;
+  font-size: var(--body-font-size-s);
+}
+
+.bag .bag-qty-button {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--color-ink);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.bag .bag-qty-button:hover {
+  background-color: var(--color-sand);
+}
+
+.bag .bag-remove,
+.bag .bag-coupon-off {
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  font-size: var(--body-font-size-s);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.bag .bag-remove:hover,
+.bag .bag-coupon-off:hover {
+  color: var(--color-ink);
+}
+
+.bag .bag-summary {
+  padding: 24px;
+  background-color: var(--color-sand);
+  align-self: start;
+}
+
+.bag .bag-summary h2 {
+  margin: 0 0 16px;
+  font-size: var(--heading-font-size-m);
+}
+
+.bag .bag-coupon-form label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-muted);
+  font-size: var(--eyebrow-font-size);
+  line-height: var(--eyebrow-line-height);
+  letter-spacing: var(--eyebrow-letter-spacing);
+  text-transform: uppercase;
+}
+
+.bag .bag-coupon-form div {
+  display: flex;
+  gap: 8px;
+}
+
+.bag .bag-coupon-form input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 0;
+  background-color: var(--color-white);
+  text-transform: uppercase;
+}
+
+.bag .bag-coupon-form .button {
+  margin: 0;
+}
+
+.bag .bag-coupon-on {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  border: 1px dashed var(--color-olive);
+  color: var(--color-olive);
+  font-weight: 500;
+}
+
+.bag .bag-coupon-message {
+  margin: 12px 0 0;
+  font-size: var(--body-font-size-s);
+}
+
+.bag .bag-coupon-message-ok {
+  color: var(--color-olive);
+}
+
+.bag .bag-coupon-message-error {
+  color: var(--color-terracotta);
+}
+
+.bag .bag-lines {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 16px;
+  margin: 20px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-line);
+}
+
+.bag .bag-lines dt,
+.bag .bag-lines dd {
+  margin: 0;
+}
+
+.bag .bag-lines dd {
+  text-align: right;
+}
+
+.bag .bag-line-discount {
+  color: var(--color-olive);
+}
+
+.bag .bag-line-total,
+.bag .bag-lines dt:last-of-type {
+  padding-top: 12px;
+  border-top: 1px solid var(--color-line);
+  font-size: var(--body-font-size-l);
+  font-weight: 500;
+}
+
+.bag .bag-shipping-hint {
+  margin: 12px 0 0;
+  color: var(--color-muted);
+  font-size: var(--body-font-size-s);
+}
+
+.bag .bag-checkout {
+  width: 100%;
+  margin: 20px 0 0;
+}
+
+.bag .bag-checkout-status {
+  min-height: 20px;
+  margin: 12px 0 0;
+  color: var(--color-muted);
+  font-size: var(--body-font-size-s);
+}
+
+.bag .bag-empty {
+  padding: 48px 0;
+}
+
+@media (width >= 900px) {
+  .bag .bag-layout {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 48px;
+  }
+
+  .bag .bag-item {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+}

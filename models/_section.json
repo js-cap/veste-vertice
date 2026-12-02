@@ -62,7 +62,10 @@
         "banner",
         "breadcrumb",
         "product-list",
-        "product-detail"
+        "product-detail",
+        "bag",
+        "account",
+        "search"
       ]
     }
   ]

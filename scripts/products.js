@@ -1,7 +1,7 @@
 /*
  * Products from Content Fragments (model "Produto Veste Vertice"), shared by the
  * product-list and cards blocks. Read through the AEM persisted queries
- * capgemini/produtos-por-pasta and capgemini/produtos-com-campanha-v2 (AEM Author in the
+ * capgemini/produtos-por-pasta-v2 and capgemini/produtos-com-campanha-v2 (AEM Author in the
  * Universal Editor, AEM Publish on the site, sample data in the local preview).
  */
 import {
@@ -19,7 +19,9 @@ export function parsePrice(text) {
   return parseFloat(normalized);
 }
 
-const PERSISTED_QUERY = 'produtos-por-pasta';
+// the name is versioned on purpose: CDN entries of the former "produtos-por-pasta" (2 h cache) could
+// still serve a stale list without photos; a new name starts clean and has the short cache
+const PERSISTED_QUERY = 'produtos-por-pasta-v2';
 
 /** DAM folder with one subfolder per department, each holding the product Content Fragments */
 const PRODUCTS_ROOT = '/content/dam/veste-vertice/produtos/';
@@ -156,6 +158,20 @@ export async function fetchCampaignProducts(folder, campaign, { only = false } =
     };
   });
   return only ? products.filter((p) => p.campaign) : products;
+}
+
+/**
+ * Reads the products of every department (used by the search).
+ * shortcut: the department folders are fixed here; a new department needs a line here.
+ * @param {string} [campaign] variation name, e.g. "blackfriday"
+ * @returns {Promise<Array>}
+ */
+export async function fetchAllProducts(campaign) {
+  const lists = await Promise.all(['feminino', 'masculino', 'calcados', 'acessorios'].map((d) => {
+    const folder = `${PRODUCTS_ROOT}${d}`;
+    return campaign ? fetchCampaignProducts(folder, campaign) : fetchFolderProducts(folder);
+  }));
+  return lists.flat();
 }
 
 /**

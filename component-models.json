@@ -520,5 +520,28 @@
         ]
       }
     ]
+  },
+  {
+    "id": "search",
+    "fields": [
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "campaign",
+        "label": "Campanha",
+        "description": "Campanha sazonal (variação dos Content Fragments). Os produtos que têm a variação aparecem na busca com o preço e o selo da campanha.",
+        "value": "",
+        "options": [
+          {
+            "name": "Nenhuma",
+            "value": ""
+          },
+          {
+            "name": "Black Friday (preço da campanha nos produtos elegíveis)",
+            "value": "campanha:blackfriday"
+          }
+        ]
+      }
+    ]
   }
 ]

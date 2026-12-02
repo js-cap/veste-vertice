@@ -297,3 +297,16 @@
     gap: 32px var(--grid-gap);
   }
 }
+
+/* the campaign price is reached with the coupon, applied in the bag */
+.product-detail .product-detail-coupon {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-olive);
+  font-size: var(--body-font-size-s);
+}
+
+.product-detail .product-detail-status a:any-link {
+  color: var(--color-ink);
+  text-decoration: underline;
+}
