@@ -97,3 +97,22 @@
     inset: 0;
   }
 }
+
+/* large screens: keep the hero inside the same content column as header and sections */
+@media (width >= 1400px) {
+  .hero-wrapper {
+    background-color: var(--color-sand);
+  }
+
+  .hero {
+    box-sizing: border-box;
+    max-width: calc(var(--content-max-width) + 2 * var(--page-gutter));
+    margin: 0 auto;
+    padding-inline: var(--page-gutter);
+  }
+
+  /* the column edge already provides the left margin */
+  .hero .hero-content {
+    padding-inline-start: 0;
+  }
+}
