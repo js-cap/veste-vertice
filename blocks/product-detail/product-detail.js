@@ -127,7 +127,7 @@ function buySection(product) {
     }
     bumpBag();
     const size = selected ? ` (tamanho ${selected})` : '';
-    status.textContent = `${product.name}${size} foi adicionado à sacola.`;
+    status.textContent = `Adicionado à sacola: ${product.name}${size}.`;
   });
 
   const color = COLORS[product.color];
