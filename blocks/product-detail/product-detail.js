@@ -1,5 +1,6 @@
 import { fetchProduct, formatPrice } from '../../scripts/products.js';
 import { pageUrl } from '../../scripts/aem-config.js';
+import { COUPON, addToBag } from '../../scripts/bag.js';
 
 /*
  * Product Detail: the product page template. One page serves every product: the product is
@@ -95,14 +96,6 @@ function breadcrumb(department, product) {
   return el('nav', { class: 'product-detail-breadcrumb', 'aria-label': 'Breadcrumb' }, el('ol', {}, items));
 }
 
-/** The header shows "Sacola (n)": keep the count in step with what was added here */
-function bumpBag() {
-  const link = [...document.querySelectorAll('header a')]
-    .find((a) => /Sacola\s*\(\d+\)/.test(a.textContent));
-  if (!link) return;
-  link.textContent = link.textContent.replace(/\((\d+)\)/, (m, n) => `(${Number(n) + 1})`);
-}
-
 function buySection(product) {
   let selected = '';
   const status = el('p', { class: 'product-detail-status', role: 'status' });
@@ -125,9 +118,10 @@ function buySection(product) {
       status.textContent = 'Selecione um tamanho para continuar.';
       return;
     }
-    bumpBag();
+    addToBag(product, selected);
     const size = selected ? ` (tamanho ${selected})` : '';
-    status.textContent = `Adicionado à sacola: ${product.name}${size}.`;
+    status.replaceChildren(el('a', { href: pageUrl('/content/veste-vertice/sacola') }, 'Ver sacola'));
+    status.prepend(`Adicionado à sacola: ${product.name}${size}. `);
   });
 
   const color = COLORS[product.color];
@@ -238,6 +232,7 @@ export default async function decorate(block) {
     product.category && el('p', { class: 'product-detail-eyebrow' }, product.category),
     el('h1', {}, product.name),
     priceBlock(product, 'product-detail-price'),
+    product.campaign && el('p', { class: 'product-detail-coupon' }, 'Preço com o cupom ', el('strong', {}, COUPON), ', aplicado na sacola.'),
     buySection(product),
     el(
       'ul',

@@ -328,14 +328,20 @@ main > .section > div + div {
 main > .section.hero-container,
 main > .section.banner-container,
 main > .section.product-list-container,
-main > .section.product-detail-container {
+main > .section.product-detail-container,
+main > .section.search-container,
+main > .section.bag-container,
+main > .section.account-container {
   padding: 0;
 }
 
 main > .section.hero-container > div,
 main > .section.banner-container > div,
 main > .section.product-list-container > div,
-main > .section.product-detail-container > div {
+main > .section.product-detail-container > div,
+main > .section.search-container > div,
+main > .section.bag-container > div,
+main > .section.account-container > div {
   max-width: none;
   padding: 0;
 }

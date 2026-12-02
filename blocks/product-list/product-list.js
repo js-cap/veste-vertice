@@ -104,7 +104,7 @@ function readProducts(rows) {
   }).filter((p) => p.name);
 }
 
-function buildCard(product) {
+export function buildCard(product) {
   const li = el('li', { class: 'product-card' });
   if (product.row) moveInstrumentation(product.row, li);
   if (product.cfPath) li.dataset.fragment = product.cfPath;

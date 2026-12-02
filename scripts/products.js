@@ -159,6 +159,20 @@ export async function fetchCampaignProducts(folder, campaign, { only = false } =
 }
 
 /**
+ * Reads the products of every department (used by the search).
+ * shortcut: the department folders are fixed here; a new department needs a line here.
+ * @param {string} [campaign] variation name, e.g. "blackfriday"
+ * @returns {Promise<Array>}
+ */
+export async function fetchAllProducts(campaign) {
+  const lists = await Promise.all(['feminino', 'masculino', 'calcados', 'acessorios'].map((d) => {
+    const folder = `${PRODUCTS_ROOT}${d}`;
+    return campaign ? fetchCampaignProducts(folder, campaign) : fetchFolderProducts(folder);
+  }));
+  return lists.flat();
+}
+
+/**
  * Reads one product (and the others of its folder) for the product page.
  * @param {string} key "<folder>/<fragment>" from the ?p= parameter, e.g. masculino/polo-piquet
  * @param {string} [campaign] variation name, e.g. "blackfriday"
