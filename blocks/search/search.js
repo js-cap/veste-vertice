@@ -1,5 +1,6 @@
 import { loadCSS } from '../../scripts/aem.js';
 import { fetchAllProducts } from '../../scripts/products.js';
+import { resolveCampaign } from '../../scripts/campaign.js';
 import { buildCard } from '../product-list/product-list.js';
 import { el } from '../../scripts/dom.js';
 
@@ -19,7 +20,7 @@ const normalize = (text) => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]
 const haystack = (p) => normalize([p.name, p.category, p.color, p.cfPath.split('/').slice(-2)[0]].join(' '));
 
 export default async function decorate(block) {
-  const campaign = block.textContent.trim().match(/^campanha:([a-z0-9-]+)$/)?.[1];
+  const campaign = (await resolveCampaign(block.textContent))?.name;
   block.classList.add('product-list'); // reuse the product-list card styles
   await loadCSS(`${window.hlx.codeBasePath}/blocks/product-list/product-list.css`);
 
