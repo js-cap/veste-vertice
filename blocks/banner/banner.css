@@ -117,7 +117,7 @@
   font-size: 11px;
 }
 
-/* a secao que carrega a faixa nao precisa do respiro padrao de secao */
-main .section:has(.banner.slim) {
-  padding: 24px 0 0;
+/* a secao da pagina que carrega a faixa nao precisa do respiro padrao de secao */
+main > .section:has(.banner.slim) {
+  padding: 16px 0 0;
 }
