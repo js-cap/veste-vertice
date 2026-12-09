@@ -31,5 +31,5 @@ indices:
         selectFirst: main .banner h1, main .banner h2, main .banner h3
         value: textContent(el)
       campaign:
-        selectFirst: main .campanha
+        selectFirst: main .banner > div:nth-child(3)
         value: textContent(el)

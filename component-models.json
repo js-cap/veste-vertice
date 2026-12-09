@@ -195,6 +195,24 @@
             "value": "slim"
           }
         ]
+      },
+      {
+        "component": "select",
+        "name": "campanha",
+        "value": "",
+        "label": "Campanha global",
+        "description": "Liga a campanha em todo o site (preço da campanha nos produtos elegíveis das páginas que seguem a configuração global). Só vale no banner da página Black Friday (/outlet). Páginas marcadas como \"Sempre ligada\" ou \"Sempre desligada\" ignoram esta chave.",
+        "valueType": "string",
+        "options": [
+          {
+            "name": "Nenhuma",
+            "value": ""
+          },
+          {
+            "name": "Black Friday",
+            "value": "blackfriday"
+          }
+        ]
       }
     ]
   },
@@ -208,29 +226,6 @@
         "label": "Caminho",
         "description": "Lista com os links das páginas acima desta. O último item, sem link, é a página atual.",
         "valueType": "string"
-      }
-    ]
-  },
-  {
-    "id": "campanha",
-    "fields": [
-      {
-        "component": "select",
-        "name": "ativa",
-        "value": "",
-        "label": "Campanha ativa",
-        "description": "Liga a campanha em todas as páginas que seguem a configuração global. Páginas marcadas como \"Sempre ligada\" ou \"Sempre desligada\" ignoram esta chave.",
-        "valueType": "string",
-        "options": [
-          {
-            "name": "Nenhuma",
-            "value": ""
-          },
-          {
-            "name": "Black Friday",
-            "value": "blackfriday"
-          }
-        ]
       }
     ]
   },
@@ -439,7 +434,7 @@
         "valueType": "string",
         "name": "campaign",
         "label": "Campanha",
-        "description": "Campanha sazonal (variação dos Content Fragments). \"Seguir a campanha global\" obedece à chave da página Campanha; \"Sempre ligada\" e \"Sempre desligada\" valem só para esta página.",
+        "description": "Campanha sazonal (variação dos Content Fragments). \"Seguir a campanha global\" obedece à chave do banner da página Black Friday; \"Sempre ligada\" e \"Sempre desligada\" valem só para esta página.",
         "value": "global",
         "options": [
           {
@@ -490,7 +485,7 @@
         "valueType": "string",
         "name": "campaign",
         "label": "Campanha",
-        "description": "Campanha sazonal (variação dos Content Fragments). \"Seguir a campanha global\" obedece à chave da página Campanha; \"Sempre ligada\" e \"Sempre desligada\" valem só para esta página.",
+        "description": "Campanha sazonal (variação dos Content Fragments). \"Seguir a campanha global\" obedece à chave do banner da página Black Friday; \"Sempre ligada\" e \"Sempre desligada\" valem só para esta página.",
         "value": "global",
         "options": [
           {
@@ -640,7 +635,7 @@
         "valueType": "string",
         "name": "campaign",
         "label": "Campanha",
-        "description": "Campanha sazonal (variação dos Content Fragments). \"Seguir a campanha global\" obedece à chave da página Campanha; \"Sempre ligada\" e \"Sempre desligada\" valem só para esta página.",
+        "description": "Campanha sazonal (variação dos Content Fragments). \"Seguir a campanha global\" obedece à chave do banner da página Black Friday; \"Sempre ligada\" e \"Sempre desligada\" valem só para esta página.",
         "value": "global",
         "options": [
           {

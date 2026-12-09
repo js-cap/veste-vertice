@@ -63,6 +63,24 @@
               "value": "slim"
             }
           ]
+        },
+        {
+          "component": "select",
+          "name": "campanha",
+          "value": "",
+          "label": "Campanha global",
+          "description": "Liga a campanha em todo o site (preço da campanha nos produtos elegíveis das páginas que seguem a configuração global). Só vale no banner da página Black Friday (/outlet). Páginas marcadas como \"Sempre ligada\" ou \"Sempre desligada\" ignoram esta chave.",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Nenhuma",
+              "value": ""
+            },
+            {
+              "name": "Black Friday",
+              "value": "blackfriday"
+            }
+          ]
         }
       ]
     }

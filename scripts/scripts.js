@@ -65,9 +65,9 @@ async function loadFonts() {
 function buildAutoBlocks(main) {
   try {
     // the offer of the campaign goes on every page that lists products; the Black Friday page
-    // (the one with the "campanha" block) holds the offer itself, so it does not repeat it
+    // (the one with its own banner) holds the offer itself, so it does not repeat it
     const listsProducts = main.querySelector('.product-list, .search');
-    if (listsProducts && !main.querySelector('.campanha, .oferta')) {
+    if (listsProducts && !main.querySelector('.banner, .oferta')) {
       const section = document.createElement('div');
       section.append(buildBlock('oferta', ''));
       main.prepend(section);

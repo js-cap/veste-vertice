@@ -2,7 +2,8 @@ import { AEM_SITE_ROOT, isAemAuthor } from './aem-config.js';
 
 /*
  * Offer and campaign switch of the whole site. Both are written on one page, the Black Friday
- * page (/outlet): its banner is the offer and its "Campanha" block says which campaign is on.
+ * page (/outlet): its banner is the offer and the "Campanha global" field of that banner says
+ * which campaign is on (the field is the 3rd row of the banner: text, link, campaign).
  * The site reads them from the index of that page (/oferta/query-index.json, defined in
  * helix-query.yaml); AEM Author (Universal Editor) has no index and reads the page itself.
  *
@@ -32,7 +33,7 @@ async function readFromAuthor() {
   return {
     eyebrow: banner?.querySelector('p')?.textContent,
     heading: banner?.querySelector('h1, h2, h3')?.textContent,
-    campaign: doc.querySelector('.campanha')?.textContent,
+    campaign: banner?.children[2]?.textContent,
   };
 }
 

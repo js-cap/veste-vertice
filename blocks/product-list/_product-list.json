@@ -65,7 +65,7 @@
           "valueType": "string",
           "name": "campaign",
           "label": "Campanha",
-          "description": "Campanha sazonal (variação dos Content Fragments). \"Seguir a campanha global\" obedece à chave da página Campanha; \"Sempre ligada\" e \"Sempre desligada\" valem só para esta página.",
+          "description": "Campanha sazonal (variação dos Content Fragments). \"Seguir a campanha global\" obedece à chave do banner da página Black Friday; \"Sempre ligada\" e \"Sempre desligada\" valem só para esta página.",
           "value": "global",
           "options": [
             {
