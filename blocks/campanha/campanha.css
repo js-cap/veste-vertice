@@ -1,14 +1,4 @@
-.campanha {
-  box-sizing: border-box;
-  max-width: calc(var(--content-max-width) + 2 * var(--page-gutter));
-  margin: 0 auto;
-  padding: 32px var(--page-gutter);
-}
-
-.campanha .campanha-status {
-  margin: 0;
-  border: 1px solid var(--color-ink);
-  padding: 16px 24px;
-  font-size: var(--body-font-size-m);
-  font-weight: 500;
+/* the campaign switch is never shown: its section takes no space on the page */
+main > .section:has(.campanha) {
+  display: none;
 }

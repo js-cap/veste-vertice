@@ -14,8 +14,9 @@ export default function decorate(block) {
     const cell = textRow.firstElementChild || textRow;
     content.append(...cell.childNodes);
     const heading = content.querySelector('h1, h2, h3, h4, h5, h6');
-    const first = content.firstElementChild;
-    if (heading && first && first !== heading && first.tagName === 'P') {
+    // in the Universal Editor the rich text is wrapped in a group, so look next to the heading
+    const first = heading?.previousElementSibling;
+    if (first && first.tagName === 'P') {
       first.classList.add('banner-eyebrow');
     }
   }

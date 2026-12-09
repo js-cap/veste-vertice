@@ -32,14 +32,19 @@
   --banner-color: var(--color-ink);
 }
 
-.banner .banner-content {
+/* [data-aue-type='richtext'] is the group the Universal Editor puts around the text */
+.banner .banner-content,
+.banner .banner-content > [data-aue-type='richtext'] {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.banner .banner-content {
   max-width: 720px;
 }
 
-.banner .banner-content > * {
+.banner .banner-content :is(p, h1, h2, h3, h4, h5, h6) {
   margin: 0;
 }
 
@@ -94,7 +99,8 @@
   text-align: center;
 }
 
-.banner.slim .banner-content {
+.banner.slim .banner-content,
+.banner.slim .banner-content > [data-aue-type='richtext'] {
   flex-direction: row;
   flex-wrap: wrap;
   align-items: baseline;
