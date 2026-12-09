@@ -1,9 +1,13 @@
 import { AEM_SITE_ROOT, isAemAuthor } from './aem-config.js';
 
 /*
- * Campaign switch. One page ("Campanha", block "campanha") says which campaign is on for the
- * whole site; every block that shows campaign prices (product-list, product-detail, search)
- * has its own "Campanha" field that can follow that switch or override it for its page:
+ * Offer and campaign switch of the whole site. Both are written on one page, the Black Friday
+ * page (/outlet): its banner is the offer and its "Campanha" block says which campaign is on.
+ * The site reads them from the index of that page (/oferta/query-index.json, defined in
+ * helix-query.yaml); AEM Author (Universal Editor) has no index and reads the page itself.
+ *
+ * Every block that shows campaign prices (product-list, product-detail, search) has its own
+ * "Campanha" field that can follow the switch or override it for its page:
  *   ""  / "global"       follow the switch (prices of the campaign on the eligible products)
  *   "global-somente"     follow the switch, listing only the eligible products
  *   "campanha:<name>"    always on for this page
@@ -14,29 +18,61 @@ import { AEM_SITE_ROOT, isAemAuthor } from './aem-config.js';
 
 const FIELD = /^(campanha|somente):([a-z0-9-]+)$/;
 const MODES = new Set(['global', 'global-somente', 'off']);
+const SOURCE_PAGE = '/outlet';
+const INDEX = '/oferta/query-index.json';
 
-let globalName;
+let settings;
 
-/** Reads the campaign name from the "Campanha" page (empty = no campaign). */
-async function readGlobalCampaign() {
-  // AEM Author (Universal Editor) serves the page itself; the site serves the plain content
-  const url = isAemAuthor() ? `${AEM_SITE_ROOT}/campanha.html` : '/campanha.plain.html';
+/** Offer and campaign as authored on AEM Author (the page itself is served there). */
+async function readFromAuthor() {
+  const resp = await fetch(`${AEM_SITE_ROOT}${SOURCE_PAGE}.html`, { cache: 'no-cache' });
+  if (!resp.ok) return {};
+  const doc = new DOMParser().parseFromString(await resp.text(), 'text/html');
+  const banner = doc.querySelector('.banner');
+  return {
+    eyebrow: banner?.querySelector('p')?.textContent,
+    heading: banner?.querySelector('h1, h2, h3')?.textContent,
+    campaign: doc.querySelector('.campanha')?.textContent,
+  };
+}
+
+/** Offer and campaign from the index of the page. */
+async function readFromIndex() {
+  // always revalidate: the offer is changed live and must not wait for the browser cache
+  const resp = await fetch(INDEX, { cache: 'no-cache' });
+  if (!resp.ok) return {};
+  const { data = [] } = await resp.json();
+  return data.find((row) => row.path === SOURCE_PAGE) || {};
+}
+
+const clean = (text) => (text || '').replace(/\s+/g, ' ').trim();
+
+async function readSettings() {
   try {
-    // always revalidate: the switch is flipped live and must not wait for the browser cache
-    const resp = await fetch(url, { cache: 'no-cache' });
-    if (!resp.ok) return '';
-    const doc = new DOMParser().parseFromString(await resp.text(), 'text/html');
-    const name = doc.querySelector('.campanha')?.textContent.trim() || '';
-    return /^[a-z0-9-]+$/.test(name) ? name : '';
+    const row = isAemAuthor() ? await readFromAuthor() : await readFromIndex();
+    const campaign = clean(row.campaign);
+    return {
+      eyebrow: clean(row.eyebrow),
+      heading: clean(row.heading),
+      campaign: /^[a-z0-9-]+$/.test(campaign) ? campaign : '',
+    };
   } catch (e) {
-    return '';
+    return { eyebrow: '', heading: '', campaign: '' };
   }
 }
 
-/** Name of the campaign that is on for the whole site, or "" (read once per page load). */
-export function globalCampaign() {
-  globalName = globalName || readGlobalCampaign();
-  return globalName;
+/**
+ * Offer (eyebrow and heading) and campaign on for the whole site, read once per page load.
+ * @returns {Promise<{eyebrow: string, heading: string, campaign: string}>}
+ */
+export function siteSettings() {
+  settings = settings || readSettings();
+  return settings;
+}
+
+/** Name of the campaign that is on for the whole site, or "". */
+export async function globalCampaign() {
+  return (await siteSettings()).campaign;
 }
 
 /** True when a block field value is one of the campaign settings above. */
