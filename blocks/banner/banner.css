@@ -76,3 +76,43 @@
     line-height: 56px;
   }
 }
+
+/* Faixa discreta: uma linha so, para repetir a oferta em varias paginas */
+.banner-wrapper:has(.banner.slim) {
+  --banner-bg: var(--color-sand);
+}
+
+.banner.slim {
+  --banner-color: var(--color-ink);
+  --banner-padding: 12px var(--page-gutter);
+
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
+  text-align: center;
+}
+
+.banner.slim .banner-content {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px 12px;
+  max-width: none;
+}
+
+.banner.slim .banner-eyebrow {
+  font-size: 11px;
+}
+
+.banner.slim :is(h1, h2, h3) {
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.banner.slim a.button:any-link {
+  padding: 8px 16px;
+  font-size: 11px;
+}

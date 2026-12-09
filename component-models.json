@@ -189,6 +189,10 @@
           {
             "name": "Terracota",
             "value": "terracotta"
+          },
+          {
+            "name": "Faixa discreta",
+            "value": "slim"
           }
         ]
       }
