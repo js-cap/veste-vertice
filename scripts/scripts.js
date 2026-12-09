@@ -1,4 +1,5 @@
 import {
+  buildBlock,
   loadHeader,
   loadFooter,
   decorateIcons,
@@ -61,9 +62,16 @@ async function loadFonts() {
  * Builds all synthetic blocks in a container element.
  * @param {Element} main The container element
  */
-function buildAutoBlocks() {
+function buildAutoBlocks(main) {
   try {
-    // TODO: add auto block, if needed
+    // the offer of the campaign goes on every page that lists products; the Black Friday page
+    // (the one with the "campanha" block) holds the offer itself, so it does not repeat it
+    const listsProducts = main.querySelector('.product-list, .search');
+    if (listsProducts && !main.querySelector('.campanha, .oferta')) {
+      const section = document.createElement('div');
+      section.append(buildBlock('oferta', ''));
+      main.prepend(section);
+    }
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);
