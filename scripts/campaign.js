@@ -23,6 +23,7 @@ const SOURCE_PAGE = '/outlet';
 const INDEX = '/oferta/query-index.json';
 
 let settings;
+let loaded; // the same settings, for code that cannot wait (see campaignLabel)
 
 /** Offer and campaign as authored on AEM Author (the page itself is served there). */
 async function readFromAuthor() {
@@ -34,6 +35,7 @@ async function readFromAuthor() {
     eyebrow: banner?.querySelector('p')?.textContent,
     heading: banner?.querySelector('h1, h2, h3')?.textContent,
     campaign: banner?.children[2]?.textContent,
+    title: doc.querySelector('.product-list')?.children[0]?.textContent,
   };
 }
 
@@ -52,19 +54,21 @@ async function readSettings() {
   try {
     const row = isAemAuthor() ? await readFromAuthor() : await readFromIndex();
     const campaign = clean(row.campaign);
-    return {
+    loaded = {
       eyebrow: clean(row.eyebrow),
       heading: clean(row.heading),
       campaign: /^[a-z0-9-]+$/.test(campaign) ? campaign : '',
+      title: clean(row.title),
     };
   } catch (e) {
-    return { eyebrow: '', heading: '', campaign: '' };
+    loaded = { eyebrow: '', heading: '', campaign: '', title: '' };
   }
+  return loaded;
 }
 
 /**
  * Offer (eyebrow and heading) and campaign on for the whole site, read once per page load.
- * @returns {Promise<{eyebrow: string, heading: string, campaign: string}>}
+ * @returns {Promise<{eyebrow: string, heading: string, campaign: string, title: string}>}
  */
 export function siteSettings() {
   settings = settings || readSettings();
@@ -74,6 +78,15 @@ export function siteSettings() {
 /** Name of the campaign that is on for the whole site, or "". */
 export async function globalCampaign() {
   return (await siteSettings()).campaign;
+}
+
+/**
+ * Name shown on the badge of the products in the campaign: the title of the product list of
+ * the Black Friday page. Call it after resolveCampaign() (which loads the settings).
+ * @param {string} name campaign (Content Fragment variation) of the product
+ */
+export function campaignLabel(name) {
+  return loaded?.title || name.charAt(0).toUpperCase() + name.slice(1);
 }
 
 /** True when a block field value is one of the campaign settings above. */
@@ -88,6 +101,7 @@ export function isCampaignSetting(value) {
  */
 export async function resolveCampaign(setting = '') {
   const value = setting.trim();
+  await siteSettings(); // also loads the campaign title used by campaignLabel
   if (value === 'off') return null;
   const forced = value.match(FIELD);
   if (forced) return { only: forced[1] === 'somente', name: forced[2] };

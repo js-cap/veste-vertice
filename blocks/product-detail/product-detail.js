@@ -1,6 +1,6 @@
 import { fetchProduct, formatPrice } from '../../scripts/products.js';
 import { pageUrl } from '../../scripts/aem-config.js';
-import { resolveCampaign } from '../../scripts/campaign.js';
+import { campaignLabel, resolveCampaign } from '../../scripts/campaign.js';
 import { COUPON, addToBag } from '../../scripts/bag.js';
 
 /*
@@ -11,10 +11,6 @@ import { COUPON, addToBag } from '../../scripts/bag.js';
  *   row 1 = campaign ("campanha:<variação>" = campaign price on the products that have the
  *   variation; empty = follows the global campaign, see scripts/campaign.js)
  */
-
-const CAMPAIGN_LABELS = { blackfriday: 'Black Friday' };
-const campaignLabel = (name) => CAMPAIGN_LABELS[name]
-  || name.charAt(0).toUpperCase() + name.slice(1);
 
 const DEPARTMENTS = {
   masculino: 'Masculino',

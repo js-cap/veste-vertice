@@ -3,7 +3,7 @@ import { moveInstrumentation } from '../../scripts/scripts.js';
 import {
   fetchCampaignProducts, fetchFolderProducts, formatPrice, parsePrice,
 } from '../../scripts/products.js';
-import { isCampaignSetting, resolveCampaign } from '../../scripts/campaign.js';
+import { campaignLabel, isCampaignSetting, resolveCampaign } from '../../scripts/campaign.js';
 import { COUPON } from '../../scripts/bag.js';
 
 /*
@@ -31,9 +31,6 @@ const COLORS = {
 const SIZE_ORDER = ['PP', 'P', 'M', 'G', 'GG', 'XG', 'UN'];
 
 const CAMPAIGN_FIELD = /^(campanha|somente):([a-z0-9-]+)$/;
-const CAMPAIGN_LABELS = { blackfriday: 'Black Friday' };
-const campaignLabel = (name) => CAMPAIGN_LABELS[name]
-  || name.charAt(0).toUpperCase() + name.slice(1);
 
 const SORTS = [
   { value: 'relevance', label: 'Mais relevantes' },

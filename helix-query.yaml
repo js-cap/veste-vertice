@@ -33,3 +33,6 @@ indices:
       campaign:
         selectFirst: main .banner > div:nth-child(3)
         value: textContent(el)
+      title:
+        selectFirst: main .product-list > div:first-child
+        value: textContent(el)
