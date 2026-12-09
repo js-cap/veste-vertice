@@ -1,9 +1,14 @@
 /**
  * Hero: split layout with campaign text on one side and the campaign image on the other.
- * Content contract (Universal Editor model "hero"): row 1 = image, row 2 = rich text.
+ * Content contract (Universal Editor model "hero"): row 1 = image; row 2 = eyebrow, heading,
+ * description and button; row 3 (optional) = coupon code, which becomes a "copy coupon" button.
  * @param {Element} block The hero block element
  */
 export default function decorate(block) {
+  const couponRow = block.children[2];
+  const coupon = couponRow?.textContent.trim();
+  couponRow?.remove();
+
   const rows = [...block.children];
   rows.forEach((row) => {
     const cell = row.firstElementChild || row;
@@ -27,6 +32,17 @@ export default function decorate(block) {
   const first = content?.firstElementChild;
   if (heading && first && first !== heading && first.tagName === 'P' && !first.querySelector('a')) {
     first.classList.add('hero-eyebrow');
+  }
+
+  if (coupon && content) {
+    const wrapper = document.createElement('p');
+    wrapper.className = 'button-wrapper';
+    const link = document.createElement('a');
+    link.className = 'button secondary';
+    link.href = `#copiar-${encodeURIComponent(coupon)}`;
+    link.textContent = `Copiar cupom ${coupon}`;
+    wrapper.append(link);
+    content.append(wrapper);
   }
 
   // "copy coupon" links: href="#copiar-CODE" copies CODE to the clipboard
