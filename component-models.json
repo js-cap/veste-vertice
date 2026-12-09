@@ -313,22 +313,94 @@
         "component": "reference",
         "valueType": "string",
         "name": "image",
-        "label": "Image",
+        "label": "Imagem",
         "multi": false
       },
       {
         "component": "text",
         "valueType": "string",
         "name": "imageAlt",
-        "label": "Alt",
+        "label": "Texto alternativo da imagem",
         "value": ""
       },
       {
+        "component": "text",
+        "valueType": "string",
+        "name": "text_eyebrow",
+        "label": "Sobretítulo",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "text_title",
+        "label": "Título",
+        "value": ""
+      },
+      {
+        "component": "select",
+        "name": "text_titleType",
+        "label": "Nível do título",
+        "valueType": "string",
+        "value": "h1",
+        "options": [
+          {
+            "name": "H1",
+            "value": "h1"
+          },
+          {
+            "name": "H2",
+            "value": "h2"
+          }
+        ]
+      },
+      {
         "component": "richtext",
-        "name": "text",
-        "value": "",
-        "label": "Text",
-        "valueType": "string"
+        "name": "text_description",
+        "label": "Descrição",
+        "valueType": "string",
+        "value": ""
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "text_cta",
+        "label": "Botão: link"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "text_ctaText",
+        "label": "Botão: texto",
+        "value": ""
+      },
+      {
+        "component": "select",
+        "name": "text_ctaType",
+        "label": "Botão: estilo",
+        "valueType": "string",
+        "value": "primary",
+        "options": [
+          {
+            "name": "Principal",
+            "value": "primary"
+          },
+          {
+            "name": "Secundário",
+            "value": "secondary"
+          },
+          {
+            "name": "Link simples",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "coupon",
+        "label": "Cupom (botão \"Copiar cupom\")",
+        "value": ""
       }
     ]
   },
