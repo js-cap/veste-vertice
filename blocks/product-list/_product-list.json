@@ -65,20 +65,28 @@
           "valueType": "string",
           "name": "campaign",
           "label": "Campanha",
-          "description": "Campanha sazonal (variação dos Content Fragments). Os produtos que têm a variação mostram o preço e o selo da campanha. Para uma página só com os produtos da campanha, escolha a opção \"somente\".",
-          "value": "",
+          "description": "Campanha sazonal (variação dos Content Fragments). \"Seguir a campanha global\" obedece à chave da página Campanha; \"Sempre ligada\" e \"Sempre desligada\" valem só para esta página.",
+          "value": "global",
           "options": [
             {
-              "name": "Nenhuma",
-              "value": ""
+              "name": "Seguir a campanha global (preço da campanha nos produtos elegíveis)",
+              "value": "global"
             },
             {
-              "name": "Black Friday (preço da campanha nos produtos elegíveis)",
+              "name": "Seguir a campanha global (somente os produtos elegíveis)",
+              "value": "global-somente"
+            },
+            {
+              "name": "Sempre ligada: Black Friday (preço da campanha nos produtos elegíveis)",
               "value": "campanha:blackfriday"
             },
             {
-              "name": "Black Friday (somente os produtos elegíveis)",
+              "name": "Sempre ligada: Black Friday (somente os produtos elegíveis)",
               "value": "somente:blackfriday"
+            },
+            {
+              "name": "Sempre desligada",
+              "value": "off"
             }
           ]
         }

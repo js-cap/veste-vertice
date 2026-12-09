@@ -3,6 +3,7 @@ import { moveInstrumentation } from '../../scripts/scripts.js';
 import {
   fetchCampaignProducts, fetchFolderProducts, formatPrice, parsePrice,
 } from '../../scripts/products.js';
+import { isCampaignSetting, resolveCampaign } from '../../scripts/campaign.js';
 import { COUPON } from '../../scripts/bag.js';
 
 /*
@@ -193,16 +194,17 @@ export default async function decorate(block) {
   let title = '';
   let pageSize = 9;
   let folder = '';
-  let campaign = null;
+  let campaignSetting = '';
   configRows.forEach((row) => {
     const value = row.querySelector('a[href]')?.getAttribute('href') || row.textContent.trim();
     const campaignMatch = value.match(CAMPAIGN_FIELD);
-    if (campaignMatch) campaign = { only: campaignMatch[1] === 'somente', name: campaignMatch[2] };
+    if (campaignMatch || isCampaignSetting(value)) campaignSetting = value;
     else if (value.startsWith('/content/dam/')) folder = value.replace(/\.html$/, '');
     else if (/^\d+$/.test(value)) pageSize = parseInt(value, 10) || 9;
     else if (value && !title) title = value;
   });
 
+  const campaign = await resolveCampaign(campaignSetting);
   let products = readProducts(rows);
   let loadError = false;
   if (folder) {

@@ -1,5 +1,6 @@
 import { fetchProduct, formatPrice } from '../../scripts/products.js';
 import { pageUrl } from '../../scripts/aem-config.js';
+import { resolveCampaign } from '../../scripts/campaign.js';
 import { COUPON, addToBag } from '../../scripts/bag.js';
 
 /*
@@ -8,10 +9,9 @@ import { COUPON, addToBag } from '../../scripts/bag.js';
  * and read from its Content Fragment through the same persisted queries as the product list.
  * Content contract (Universal Editor model "product-detail"):
  *   row 1 = campaign ("campanha:<variação>" = campaign price on the products that have the
- *   variation; empty = regular prices)
+ *   variation; empty = follows the global campaign, see scripts/campaign.js)
  */
 
-const CAMPAIGN_FIELD = /^(campanha|somente):([a-z0-9-]+)$/;
 const CAMPAIGN_LABELS = { blackfriday: 'Black Friday' };
 const campaignLabel = (name) => CAMPAIGN_LABELS[name]
   || name.charAt(0).toUpperCase() + name.slice(1);
@@ -197,7 +197,7 @@ function setMeta(product) {
  */
 export default async function decorate(block) {
   const configured = block.textContent.trim();
-  const campaign = configured.match(CAMPAIGN_FIELD)?.[2];
+  const campaign = (await resolveCampaign(configured))?.name;
   block.textContent = '';
   block.setAttribute('aria-busy', 'true');
 
