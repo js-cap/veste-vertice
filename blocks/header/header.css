@@ -282,3 +282,34 @@ header nav .nav-brand a:any-link:hover {
     display: list-item;
   }
 }
+
+/* icones das ferramentas (Buscar, Minha conta, Sacola), desenhados em CSS para
+   herdar a cor do texto; o conteudo do nav continua so com links de texto */
+/* stylelint-disable max-line-length */
+header nav .nav-tools a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+header nav .nav-tools a::before {
+  content: '';
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  background-color: currentcolor;
+  mask: var(--tool-icon) center / contain no-repeat;
+}
+
+header nav .nav-tools a[href$="busca"] {
+  --tool-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+}
+
+header nav .nav-tools a[href$="minha-conta"] {
+  --tool-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 3.6-7 8-7s8 3 8 7'/%3E%3C/svg%3E");
+}
+
+header nav .nav-tools a[href$="sacola"] {
+  --tool-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l-1 12H6z'/%3E%3Cpath d='M9 8V7a3 3 0 0 1 6 0v1'/%3E%3C/svg%3E");
+}
+/* stylelint-enable max-line-length */
