@@ -1,10 +1,10 @@
 import { AEM_SITE_ROOT, isAemAuthor } from './aem-config.js';
 
 /*
- * Offer and campaign switch of the whole site. Both are written on one page, the Black Friday
- * page (/outlet): its banner is the offer and the "Campanha global" field of that banner says
+ * Offer and campaign switch of the whole site. Both are written on one page, the campaign
+ * page (/campanha): its banner is the offer and the "Campanha global" field of that banner says
  * which campaign is on (the field is the 3rd row of the banner: text, link, campaign).
- * The site reads them from the index of that page (/oferta/query-index.json, defined in
+ * The site reads them from the index of that page (/campanha/query-index.json, defined in
  * helix-query.yaml); AEM Author (Universal Editor) has no index and reads the page itself.
  *
  * Every block that shows campaign prices (product-list, product-detail, search) has its own
@@ -19,8 +19,8 @@ import { AEM_SITE_ROOT, isAemAuthor } from './aem-config.js';
 
 const FIELD = /^(campanha|somente):([a-z0-9-]+)$/;
 const MODES = new Set(['global', 'global-somente', 'off']);
-const SOURCE_PAGE = '/outlet';
-const INDEX = '/oferta/query-index.json';
+const SOURCE_PAGE = '/campanha';
+const INDEX = '/campanha/query-index.json';
 
 let settings;
 let loaded; // the same settings, for code that cannot wait (see campaignLabel)

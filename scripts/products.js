@@ -128,7 +128,7 @@ export async function fetchFolderProducts(folder) {
  * price in oldPrice; the others are the regular products. If the campaign cannot be read, the
  * regular products are returned.
  * @param {string} folder DAM folder path
- * @param {string} campaign variation name, e.g. "blackfriday"
+ * @param {string} campaign variation name, e.g. "campanha"
  * @param {{only?: boolean}} options only: keep just the products that are in the campaign
  * @returns {Promise<Array>}
  */
@@ -163,7 +163,7 @@ export async function fetchCampaignProducts(folder, campaign, { only = false } =
 /**
  * Reads the products of every department (used by the search).
  * shortcut: the department folders are fixed here; a new department needs a line here.
- * @param {string} [campaign] variation name, e.g. "blackfriday"
+ * @param {string} [campaign] variation name, e.g. "campanha"
  * @returns {Promise<Array>}
  */
 export async function fetchAllProducts(campaign) {
@@ -177,7 +177,7 @@ export async function fetchAllProducts(campaign) {
 /**
  * Reads one product (and the others of its folder) for the product page.
  * @param {string} key "<folder>/<fragment>" from the ?p= parameter, e.g. masculino/polo-piquet
- * @param {string} [campaign] variation name, e.g. "blackfriday"
+ * @param {string} [campaign] variation name, e.g. "campanha"
  * @returns {Promise<{product: Object, folder: string, others: Array}|null>} null when the key
  *   is not valid or the product does not exist
  */

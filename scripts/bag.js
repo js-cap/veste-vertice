@@ -2,7 +2,7 @@
  * Sacola (mock): fica no localStorage do navegador, sem backend e sem pagamento.
  *
  * Regra do cupom: BLACK20 so desconta os itens da campanha (os que tem a variacao
- * "blackfriday" no Content Fragment). O desconto de cada item e a diferenca entre o preco
+ * "campanha" no Content Fragment). O desconto de cada item e a diferenca entre o preco
  * normal e o preco da campanha, entao nao existe percentual escrito aqui: quem manda e o AEM.
  *
  * shortcut: a sacola guarda um "retrato" do produto (nome, precos, foto). Se o preco mudar

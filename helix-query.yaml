@@ -15,14 +15,14 @@ indices:
         select: head > meta[name="robots"]
         value: attribute(el, "content")
 
-  # offer and campaign of the whole site: written on the Black Friday page (/outlet) and read by
-  # scripts/campaign.js (/oferta/query-index.json), so there is one place to change them
-  oferta:
+  # offer and campaign of the whole site: written on the campaign page (/campanha) and read by
+  # scripts/campaign.js (/campanha/query-index.json), so there is one place to change them
+  campanha:
     include:
-      - '/outlet'
+      - '/campanha'
     exclude:
       - '/**.json'
-    target: /oferta/query-index.json
+    target: /campanha/query-index.json
     properties:
       eyebrow:
         selectFirst: main .banner p

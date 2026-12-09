@@ -201,7 +201,7 @@
         "name": "campanha",
         "value": "",
         "label": "Campanha global",
-        "description": "Liga a campanha em todo o site (preço da campanha nos produtos elegíveis das páginas que seguem a configuração global). Só vale no banner da página Black Friday (/outlet). Páginas marcadas como \"Sempre ligada\" ou \"Sempre desligada\" ignoram esta chave.",
+        "description": "Liga a campanha em todo o site (preço da campanha nos produtos elegíveis das páginas que seguem a configuração global). Só vale no banner da página Campanha (/campanha). Páginas marcadas como \"Sempre ligada\" ou \"Sempre desligada\" ignoram esta chave.",
         "valueType": "string",
         "options": [
           {
@@ -209,8 +209,8 @@
             "value": ""
           },
           {
-            "name": "Black Friday",
-            "value": "blackfriday"
+            "name": "Campanha",
+            "value": "campanha"
           }
         ]
       }
@@ -434,7 +434,7 @@
         "valueType": "string",
         "name": "campaign",
         "label": "Campanha",
-        "description": "Campanha sazonal (variação dos Content Fragments). \"Seguir a campanha global\" obedece à chave do banner da página Black Friday; \"Sempre ligada\" e \"Sempre desligada\" valem só para esta página.",
+        "description": "Campanha sazonal (variação dos Content Fragments). \"Seguir a campanha global\" obedece à chave do banner da página Campanha; \"Sempre ligada\" e \"Sempre desligada\" valem só para esta página.",
         "value": "global",
         "options": [
           {
@@ -442,8 +442,8 @@
             "value": "global"
           },
           {
-            "name": "Sempre ligada: Black Friday (preço da campanha nos produtos elegíveis)",
-            "value": "campanha:blackfriday"
+            "name": "Sempre ligada: Campanha (preço da campanha nos produtos elegíveis)",
+            "value": "campanha:campanha"
           },
           {
             "name": "Sempre desligada",
@@ -485,7 +485,7 @@
         "valueType": "string",
         "name": "campaign",
         "label": "Campanha",
-        "description": "Campanha sazonal (variação dos Content Fragments). \"Seguir a campanha global\" obedece à chave do banner da página Black Friday; \"Sempre ligada\" e \"Sempre desligada\" valem só para esta página.",
+        "description": "Campanha sazonal (variação dos Content Fragments). \"Seguir a campanha global\" obedece à chave do banner da página Campanha; \"Sempre ligada\" e \"Sempre desligada\" valem só para esta página.",
         "value": "global",
         "options": [
           {
@@ -497,12 +497,12 @@
             "value": "global-somente"
           },
           {
-            "name": "Sempre ligada: Black Friday (preço da campanha nos produtos elegíveis)",
-            "value": "campanha:blackfriday"
+            "name": "Sempre ligada: Campanha (preço da campanha nos produtos elegíveis)",
+            "value": "campanha:campanha"
           },
           {
-            "name": "Sempre ligada: Black Friday (somente os produtos elegíveis)",
-            "value": "somente:blackfriday"
+            "name": "Sempre ligada: Campanha (somente os produtos elegíveis)",
+            "value": "somente:campanha"
           },
           {
             "name": "Sempre desligada",
@@ -635,7 +635,7 @@
         "valueType": "string",
         "name": "campaign",
         "label": "Campanha",
-        "description": "Campanha sazonal (variação dos Content Fragments). \"Seguir a campanha global\" obedece à chave do banner da página Black Friday; \"Sempre ligada\" e \"Sempre desligada\" valem só para esta página.",
+        "description": "Campanha sazonal (variação dos Content Fragments). \"Seguir a campanha global\" obedece à chave do banner da página Campanha; \"Sempre ligada\" e \"Sempre desligada\" valem só para esta página.",
         "value": "global",
         "options": [
           {
@@ -643,8 +643,8 @@
             "value": "global"
           },
           {
-            "name": "Sempre ligada: Black Friday (preço da campanha nos produtos elegíveis)",
-            "value": "campanha:blackfriday"
+            "name": "Sempre ligada: Campanha (preço da campanha nos produtos elegíveis)",
+            "value": "campanha:campanha"
           },
           {
             "name": "Sempre desligada",

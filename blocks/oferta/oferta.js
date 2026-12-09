@@ -4,7 +4,7 @@ import { siteSettings } from '../../scripts/campaign.js';
 /**
  * Oferta: the offer of the campaign (slim banner) on the pages that list products. It has no
  * content of its own: scripts.js adds it to those pages and the text is the banner of the
- * Black Friday page (/outlet), read from its index (see scripts/campaign.js). With no offer
+ * campaign page (/campanha), read from its index (see scripts/campaign.js). With no offer
  * written there, the block shows nothing.
  * @param {Element} block The oferta block element
  */
